@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading text-navy-900 tracking-tight;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bg-engineering-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+
+  .bg-light-grid {
+    background-image:
+      linear-gradient(to right, rgba(15, 41, 66, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 41, 66, 0.04) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+}

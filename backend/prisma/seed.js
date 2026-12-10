@@ -1,0 +1,902 @@
+const bcrypt = require('bcryptjs');
+const prisma = require('../src/config/prisma');
+const env = require('../src/config/env');
+
+const SERVICES = [
+  {
+    slug: 'epc-turnkey-projects',
+    title: 'EPC & Turnkey Project Execution',
+    shortTitle: 'EPC Projects',
+    category: 'EPC',
+    iconName: 'Compass',
+    imageUrl: '/images/projects/komenda-process-hall.jpg',
+    displayOrder: 1,
+    summary:
+      'Concept-to-commissioning EPC execution backed by ISO 9001:2015 quality systems, feasibility studies, financial closure, and global consortium partners.',
+    description:
+      'For 50 years since 1975, SEFTECH India Pvt. Ltd. has delivered turnkey Engineering, Procurement, and Construction (EPC) projects across India, Africa, and Indian Ocean markets. International mandates are frequently structured under EXIM Bank of India soft financing and Government-to-Government (G2G) protocols.',
+    highlights: [
+      'Feasibility studies, site & technology selection, and EIA',
+      'Techno-economic surveys & financial closure support',
+      'ISO 9001:2015 integrated project management & safety protocols',
+      'Turnkey erection, commissioning & comprehensive O&M handover',
+    ],
+  },
+  {
+    slug: 'power-and-renewable-energy',
+    title: 'Power Generation, T&D & Solar Energy',
+    shortTitle: 'Power, T&D & Solar',
+    category: 'POWER',
+    iconName: 'Zap',
+    imageUrl: '/images/sectors/power-solar.jpg',
+    displayOrder: 2,
+    summary:
+      'Ground-mounted & rooftop solar up to 25 MW (SCADA/O&M), diesel/HFO plants up to 120 MW, AIS substations (400 kV–11 kV), and 220 kV–30 kV transmission lines.',
+    description:
+      'SEFTECH delivers end-to-end energy generation and grid infrastructure—from utility-scale ground-mounted and government rooftop solar plants (up to 25 MW) with SCADA remote monitoring to Diesel & HFO power plants (up to 120 MW), AIS substations (400 kV to 11 kV), and transmission lines (220 kV to 30 kV).',
+    highlights: [
+      'Solar PV (ground-mounted & rooftop) up to 25 MW with SCADA & O&M',
+      'Diesel & Heavy Fuel Oil (HFO) power generation up to 120 MW',
+      'AIS substations (400 kV to 11 kV) with remote SCADA monitoring',
+      'Transmission lines (220 kV to 30 kV) & rural electrification',
+    ],
+  },
+  {
+    slug: 'sugar-and-industrial-plants',
+    title: 'Sugar & Cement Plant Setup',
+    shortTitle: 'Sugar & Cement Plants',
+    category: 'INDUSTRIAL_PLANT',
+    iconName: 'Factory',
+    imageUrl: '/images/sectors/industrial-sugar.jpg',
+    displayOrder: 3,
+    summary:
+      'Turnkey Greenfield & Brownfield sugar mills (1,250 TCD to 10,000+ TCD) with bagasse cogeneration, and rotary kiln cement plants (300–1,250 TPD).',
+    description:
+      'SEFTECH designs, supplies, erects, and commissions modern Greenfield and Brownfield sugar plants from 1,250 TCD to 10,000 TCD and beyond with bagasse cogeneration, as well as rotary kiln cement plants from 300 TPD to 1,250 TPD equipped with modern pollution control systems and multi-fuel flexibility (coal, oil, gas, or hybrid).',
+    highlights: [
+      'Greenfield & Brownfield sugar plants (1,250 TCD to 10,000+ TCD)',
+      'Integrated bagasse cogeneration for efficient steam & power',
+      'Turnkey cement plants (300 TPD to 1,250 TPD) for OPC, Fly Ash & Slag cement',
+      'Pollution control systems for kilns, raw mills, coal mills & coolers',
+    ],
+  },
+  {
+    slug: 'infrastructure-and-railways',
+    title: 'Railways, Heavy Engineering & Infrastructure',
+    shortTitle: 'Railways & Infrastructure',
+    category: 'INFRASTRUCTURE',
+    iconName: 'Building2',
+    imageUrl: '/images/sectors/infrastructure.jpg',
+    displayOrder: 4,
+    summary:
+      'Railway loco sheds, Amrit Bharat FOBs, coaching sick lines, EOT cranes (65/25/15 MT), institutional G+3 buildings, and educational campuses.',
+    description:
+      'SEFTECH executes complex railway and public infrastructure mandates—including diesel loco sheds (such as VSKP Diesel Loco Shed), LHB coach POH workshop expansions, Amrit Bharat Station Scheme FOBs, 2×250 kVA & 2×1000 kVA substations, 65 MT/25 MT/15 MT EOT cranes, and RCC institutional buildings.',
+    highlights: [
+      'Loco sheds, underground PITs, RCC culverts & PWay track works',
+      'FOB foundations & structural steel erection (Amrit Bharat Scheme)',
+      'EOT cranes (65 MT, 25 MT, 15 MT), compressors & synchronized lifting jacks',
+      'G+3 institutional buildings, polytechnic blocks & MEP civil works',
+    ],
+  },
+  {
+    slug: 'agriculture-and-agro-processing',
+    title: 'Agriculture & Food Processing',
+    shortTitle: 'Agriculture & Food',
+    category: 'AGRICULTURE',
+    iconName: 'Sprout',
+    imageUrl: '/images/sectors/agriculture.jpg',
+    displayOrder: 5,
+    summary:
+      'Mechanized farming & nurseries, mango juice (1,000 kg/hr) & tomato paste (500 kg/hr) plants, turmeric oil/powder plants, and TMR feed factories.',
+    description:
+      'Delivering end-to-end agro-industrial value chains: mechanized sugarcane farming pilots (50 hectares in Komenda, Ghana), fruit processing lines in Guinea-Bissau (1,000 kg/hr mango juice & 500 kg/hr tomato paste), turmeric oil extraction (3 MT/day) and turmeric powder (2.4 MT/day) facilities, and automated TMR feed plants.',
+    highlights: [
+      'Mango juice (1,000 kg/hr) & tomato paste (500 kg/hr) processing lines',
+      'Turmeric oil extraction (3 MT/day) & turmeric powder (2.4 MT/day) plants',
+      'Automated TMR cattle feed factories (25,000–50,000 MT/yr)',
+      'Mechanized sugarcane nurseries, tractors, harvesters & irrigation',
+    ],
+  },
+  {
+    slug: 'chemicals-petrochemicals-and-mining',
+    title: 'Terminals, Tankages, Petrochemicals & Mining',
+    shortTitle: 'Tankages & Mining',
+    category: 'CHEMICALS_MINING',
+    iconName: 'FlaskConical',
+    imageUrl: '/images/sectors/chemicals-tankages.jpg',
+    displayOrder: 6,
+    summary:
+      'Turnkey LPG storage & handling terminals, large-scale oil terminals, IOCL lube tankage packages, PMB plants, and mining projects.',
+    description:
+      'SEFTECH engineers and constructs LPG storage and handling terminals as well as large-scale oil terminals—recognized by Bridge and Roof Co. (India) Ltd. for achieving the highest turnover in South Zone for FY 2023-24 on the IOCL Lube Oil Project, Chennai—alongside PMB and mining investments.',
+    highlights: [
+      'LPG storage & handling terminals and large-scale oil terminals',
+      'Design, fabrication, erection, calibration & testing of storage tanks',
+      'Polymer Modified Bitumen (PMB) plant investment initiatives',
+      'Limestone & potash mining equipment and concession development',
+    ],
+  },
+];
+
+const PROJECTS = [
+  {
+    slug: 'komenda-sugar-factory-ghana',
+    title: 'Komenda Sugar Factory (1250 TCD & 3 MW Co-Generation)',
+    category: 'INDUSTRIAL_PLANT',
+    status: 'COMPLETED',
+    client: 'Ministry of Trade & Industry, Govt. of Ghana',
+    location: 'Komenda, KEEA District, Central Region',
+    country: 'Republic of Ghana',
+    capacity: '1250 TCD + 3 MW Co-Generation',
+    financing: 'Government-to-Government / EXIM Bank Protocol',
+    featured: true,
+    coverImage: '/images/sectors/industrial-sugar.jpg',
+    displayOrder: 1,
+    summary:
+      'Turnkey design, engineering, procurement, erection, and commissioning of a 1250 TCD sulphurless white sugar plant with a 3 MW bagasse co-generation unit and complete civil infrastructure.',
+    scope: [
+      'Design, engineering, procurement & supply of machinery and equipment',
+      'Installation, erection & commissioning of 1250 TCD sulphurless white sugar plant',
+      '3 MW bagasse co-generation power plant',
+      'Civil construction of administrative blocks, residential blocks, laboratory & storage',
+      'Internal roads, electrification, plumbing & drainage works',
+    ],
+    images: [
+      { imageUrl: '/images/sectors/industrial-sugar.jpg', caption: 'Komenda Sugar Factory exterior & chimney', displayOrder: 1 },
+      { imageUrl: '/images/projects/komenda-access-road.jpg', caption: 'Plant access road, weighbridge & structural sheds', displayOrder: 2 },
+      { imageUrl: '/images/projects/komenda-evaporators.jpg', caption: 'Evaporator vessels & process piping', displayOrder: 3 },
+      { imageUrl: '/images/projects/komenda-process-hall.jpg', caption: 'Multi-level sugar processing hall & conveyors', displayOrder: 4 },
+    ],
+  },
+  {
+    slug: 'solar-power-project-seychelles',
+    title: '1 MW (1000 kWp) Ground-Mounted & Rooftop Solar Power Project',
+    category: 'POWER',
+    status: 'COMPLETED',
+    client: 'Public Utilities Corporation (PUC), Seychelles',
+    location: 'Romainville Island & Mahé',
+    country: 'Republic of Seychelles',
+    capacity: '1000 kWp Ground + Distributed Rooftop PV',
+    financing: 'Indian Grant Assistance',
+    featured: true,
+    coverImage: '/images/hero/hero-solar-seychelles.jpg',
+    displayOrder: 2,
+    summary:
+      '1 MW ground-mounted solar power plant at Romainville Island alongside 100 kW, 30 kW, and residential rooftop PV systems inaugurated jointly on 08 April 2021.',
+    scope: [
+      '1 MW (1000 kWp) ground-mounted solar power plant at Romainville Island',
+      '100 kW rooftop solar PV on Government buildings including the National Assembly',
+      '30 kW rooftop solar PV on hospitals, government offices & Coast Guard buildings',
+      '3 kW, 2 kW & 1.3 kW rooftop solar systems for local public residences',
+    ],
+    images: [
+      { imageUrl: '/images/hero/hero-solar-seychelles.jpg', caption: 'Green-roof solar installation in Seychelles', displayOrder: 1 },
+      { imageUrl: '/images/sectors/power-solar.jpg', caption: '1 MW ground-mounted solar array at Romainville Island', displayOrder: 2 },
+      { imageUrl: '/images/projects/seychelles-govt-rooftop.jpg', caption: 'Government building rooftop solar array', displayOrder: 3 },
+      { imageUrl: '/images/projects/seychelles-coastal-solar.jpg', caption: 'Coastal ground-mounted solar PV installation', displayOrder: 4 },
+      { imageUrl: '/images/projects/seychelles-unveiling.jpg', caption: 'Project inauguration & plaque unveiling ceremony', displayOrder: 5 },
+    ],
+  },
+  {
+    slug: 'wcl-5mw-solar-chandrapur',
+    title: '5 MW (AC) Grid-Connected Ground-Mounted Solar Power Plant — WCL Chandrapur',
+    category: 'POWER',
+    status: 'ONGOING',
+    client: 'Western Coalfields Limited (WCL)',
+    location: 'Chandrapur Area',
+    country: 'India',
+    capacity: '5 MW (AC) | Min. 40% DC Overload',
+    financing: 'Turnkey Solar EPC',
+    featured: true,
+    coverImage: '/images/projects/seychelles-coastal-solar.jpg',
+    displayOrder: 3,
+    summary:
+      'Design, engineering, procurement, fabrication, erection, installation, testing, and commissioning of a 5 MW (AC) grid-connected ground-mounted solar PV plant with minimum 40% DC overload capacity.',
+    scope: [
+      'Design, engineering, procurement & supply of PV modules, inverters, and balance of system',
+      'Civil foundation, structural fabrication & mounting at Chandrapur Area, WCL, Maharashtra',
+      'Erection, grid synchronization, testing & commissioning for 5 MW (AC) with >=40% DC overload',
+    ],
+    images: [
+      { imageUrl: '/images/projects/seychelles-coastal-solar.jpg', caption: 'Ground-mounted solar PV array deployment', displayOrder: 1 },
+    ],
+  },
+  {
+    slug: '600-tpd-cement-plant-djibouti',
+    title: '600 TPD Rotary Kiln Cement Plant — Ali Sabieh',
+    category: 'INDUSTRIAL_PLANT',
+    status: 'COMPLETED',
+    client: 'Ministry of Finance, Economy & Industry, Govt. of Djibouti',
+    location: 'Ali Sabieh',
+    country: 'Republic of Djibouti',
+    capacity: '600 TPD Rotary Kiln',
+    financing: 'Consortium of SEFTECH & Saboo Engineers',
+    featured: true,
+    coverImage: '/images/projects/komenda-process-hall.jpg',
+    displayOrder: 4,
+    summary:
+      'Turnkey design, supply, civil works, erection, and commissioning of a 600 TPD rotary kiln cement plant with modern pollution control systems from limestone crushing to packing.',
+    scope: [
+      'Limestone primary jaw crusher, raw mill & pre-heater equipment',
+      'Raw mill grinding, blending silos, rotary kiln, grate cooler & pollution control systems',
+      'Cement mill, cement silos, separators & automated packing plant',
+      'Associated civil engineering & electrical works',
+    ],
+    images: [
+      { imageUrl: '/images/projects/komenda-process-hall.jpg', caption: 'Heavy industrial processing structure', displayOrder: 1 },
+    ],
+  },
+  {
+    slug: 'vskp-diesel-loco-shed-100-hhp',
+    title: 'VSKP Diesel Loco Shed Augmentation for 100 HHP Locomotives',
+    category: 'INFRASTRUCTURE',
+    status: 'COMPLETED',
+    client: 'IRCON International Limited / Indian Railways',
+    location: 'Visakhapatnam (VSKP), Andhra Pradesh',
+    country: 'India',
+    capacity: '100 HHP Locos | 65/25/15 MT Cranes',
+    financing: 'Composite Railway EPC',
+    featured: true,
+    coverImage: '/images/sectors/infrastructure.jpg',
+    displayOrder: 5,
+    summary:
+      'Turnkey railway infrastructure facility at VSKP Diesel Loco Shed including loco sheds, underground PITs, RCC culverts, PWay track works, substations, and heavy EOT cranes.',
+    scope: [
+      'Construction of heavy diesel loco sheds, underground PITs, RCC culverts & PWay track works',
+      'Power & utilities integration with 2×250 kVA & 2×1000 kVA substations and distribution systems',
+      'Supply & installation of EOT cranes (65 MT, 25 MT, 15 MT), rotary compressors & synchronized lifting jacks',
+      'Supply, installation & commissioning of S&T materials, tools and plant machinery',
+    ],
+    images: [
+      { imageUrl: '/images/sectors/infrastructure.jpg', caption: 'Railway infrastructure & field engineering', displayOrder: 1 },
+    ],
+  },
+  {
+    slug: 'iocl-grassroot-lube-complex-chennai',
+    title: 'Storage Tanks & Mechanical EPC Works — IOCL Grassroot Lube Complex',
+    category: 'CHEMICALS_MINING',
+    status: 'ONGOING',
+    client: 'Bridge & Roof Co. (India) Ltd. / Indian Oil Corporation Ltd.',
+    location: 'Amullaivoyal & Vaikkadu, Chennai',
+    country: 'India',
+    capacity: 'Awarded Highest South Zone Turnover FY 2023-24',
+    financing: 'Domestic EPC',
+    featured: true,
+    coverImage: '/images/sectors/chemicals-tankages.jpg',
+    displayOrder: 6,
+    summary:
+      'Design, detail engineering, supply, fabrication, erection, testing, calibration, painting, and insulation of storage tanks for IOCL Lube Oil Project—honored by Bridge & Roof for highest South Zone turnover (FY 2023-24).',
+    scope: [
+      'Design and detail engineering of vertical storage tanks & associated terminal equipment',
+      'Supply, steel plate fabrication & site erection at Amullaivoyal and Vaikkadu, Chennai',
+      'Hydro-testing, calibration, surface painting & thermal insulation',
+    ],
+    images: [
+      { imageUrl: '/images/sectors/chemicals-tankages.jpg', caption: 'Aerial view of storage tank farm under construction', displayOrder: 1 },
+    ],
+  },
+  {
+    slug: 'rural-electrification-guinea-bissau',
+    title: 'Rural Electrification & 5 MW Diesel Power Project — Guinea-Bissau',
+    category: 'POWER',
+    status: 'COMPLETED',
+    client: 'Team 9 Agency Development Board, Govt. of Guinea-Bissau',
+    location: '5 Towns Across Guinea-Bissau',
+    country: 'Republic of Guinea-Bissau',
+    capacity: '5 MW Generation | 132 km 30 kV',
+    financing: 'EXIM Bank / Team 9 Protocol',
+    featured: false,
+    coverImage: '/images/projects/seychelles-ground-wide.jpg',
+    displayOrder: 7,
+    summary:
+      '5 MW diesel power generation station, 4 substations, 132 km of 30 kV transmission line, and distribution across 5 towns supplying ~5,000 houses plus solar streetlights.',
+    scope: [
+      '5 MW power generating station and 4 electrical substations',
+      'Construction of 132 km of 30 kV transmission line serving 4 towns',
+      'Power distribution network across 5 towns (~5,000 houses)',
+      'Supply & installation of solar streetlights, vehicles, office equipment & operator training',
+    ],
+    images: [
+      { imageUrl: '/images/projects/seychelles-ground-wide.jpg', caption: 'Power & renewable infrastructure deployment', displayOrder: 1 },
+    ],
+  },
+  {
+    slug: 'mango-tomato-processing-plant-guinea-bissau',
+    title: 'Mango Juice (1,000 kg/hr) & Tomato Paste (500 kg/hr) Processing Plant',
+    category: 'AGRICULTURE',
+    status: 'COMPLETED',
+    client: 'Team 9 Agency Development Board, Govt. of Guinea-Bissau',
+    location: 'Safim',
+    country: 'Republic of Guinea-Bissau',
+    capacity: '1,000 kg/hr Mango | 500 kg/hr Tomato',
+    financing: 'Team 9 Protocol',
+    featured: false,
+    coverImage: '/images/sectors/agriculture.jpg',
+    displayOrder: 8,
+    summary:
+      'Composite agro-processing plant featuring 1,000 kg/hr mango juice and 500 kg/hr tomato paste processing lines with captive power, tractors, pumps, and civil infrastructure.',
+    scope: [
+      'Design, engineering, supply, installation & commissioning of 1,000 kg/hr mango juice & 500 kg/hr tomato paste lines',
+      'Captive power supply system, DG set, control panels & internal electrification',
+      'Civil construction, structural sheds, laboratory & administrative offices',
+    ],
+    images: [
+      { imageUrl: '/images/sectors/agriculture.jpg', caption: 'Agricultural development & field mechanization', displayOrder: 1 },
+    ],
+  },
+  {
+    slug: 'hafed-turmeric-spices-cold-store-complex',
+    title: 'HAFED Turmeric Oil (3 MT/day) & Powder (2.4 MT/day) Processing Complex',
+    category: 'AGRICULTURE',
+    status: 'COMPLETED',
+    client: 'Haryana State Cooperative Supply & Marketing Federation Ltd. (HAFED)',
+    location: 'Haryana',
+    country: 'India',
+    capacity: '3 MT/day Oil | 2.4 MT/day Powder',
+    financing: 'Turnkey Agro-Processing EPC',
+    featured: false,
+    coverImage: '/images/projects/komenda-access-road.jpg',
+    displayOrder: 9,
+    summary:
+      'Design, manufacture, supply, installation, testing, and commissioning of a 3 MT/day Turmeric Oil Extraction Plant, 2.4 MT/day Turmeric Powder Plant, automated packaging, cold store, and multi-spices processing.',
+    scope: [
+      'Turmeric Oil Extraction Plant with 3 MT/day processing capacity',
+      'Turmeric Powder Plant with 2.4 MT/day processing capacity & multi-spices lines',
+      'Consumer-ready automated packaging lines & integrated cold storage facility',
+    ],
+    images: [
+      { imageUrl: '/images/projects/komenda-access-road.jpg', caption: 'Agro-processing facility & industrial sheds', displayOrder: 1 },
+    ],
+  },
+  {
+    slug: 'sugarcane-nursery-50-ha-ghana',
+    title: 'Mechanized Sugarcane Nursery Pilot (50 Hectares / 125 Acres)',
+    category: 'AGRICULTURE',
+    status: 'COMPLETED',
+    client: 'Ministry of Trade and Industry, Ghana',
+    location: 'Komenda, Central Region',
+    country: 'Republic of Ghana',
+    capacity: '50 Hectares (125 Acres)',
+    financing: 'Turnkey Agricultural Development',
+    featured: false,
+    coverImage: '/images/sectors/agriculture.jpg',
+    displayOrder: 10,
+    summary:
+      'Turnkey 50-hectare (125-acre) sugarcane nursery and mechanized farming pilot in Komenda including tractors, harvesters, and irrigation systems.',
+    scope: [
+      '50-hectare (125-acre) land development, ploughing & nursery bed establishment',
+      'Supply of tractors, harvesters, fencing & irrigation systems',
+    ],
+    images: [
+      { imageUrl: '/images/sectors/agriculture.jpg', caption: 'Tractor land preparation for sugarcane nursery', displayOrder: 1 },
+    ],
+  },
+  {
+    slug: 'foreign-service-institute-accra-ghana',
+    title: 'Foreign Service Institute (G+3 RCC Building) — Accra',
+    category: 'INFRASTRUCTURE',
+    status: 'COMPLETED',
+    client: 'Ministry of Foreign Affairs & Regional Integration, Govt. of Ghana',
+    location: 'Accra',
+    country: 'Republic of Ghana',
+    capacity: 'G+3 RCC Institutional Complex',
+    financing: 'Turnkey Building EPC',
+    featured: false,
+    coverImage: '/images/projects/infra-retaining-wall-1.jpg',
+    displayOrder: 11,
+    summary:
+      'Turnkey structural design, G+3 RCC civil construction, MEP services, supply, installation, and commissioning of the Foreign Service Institute in Accra.',
+    scope: [
+      'Complete civil & structural G+3 RCC building construction',
+      'Architectural facade, MEP works, interior finishing & commissioning',
+    ],
+    images: [
+      { imageUrl: '/images/projects/infra-retaining-wall-1.jpg', caption: 'Civil infrastructure & site development', displayOrder: 1 },
+    ],
+  },
+  {
+    slug: 'amrit-bharat-station-fobs',
+    title: 'Amrit Bharat Station Scheme — Foot Over Bridges (RNQ, NUQ & GHQ)',
+    category: 'INFRASTRUCTURE',
+    status: 'ONGOING',
+    client: 'Indian Railways',
+    location: 'Dhanbad, Kharagpur & Bhopal',
+    country: 'India',
+    capacity: 'Multi-Station FOB Package',
+    financing: 'Railway Structural EPC',
+    featured: false,
+    coverImage: '/images/projects/infra-hill-road.jpg',
+    displayOrder: 12,
+    summary:
+      'Construction of FOB foundations and structural steel erection (bolting, riveting, welding & painting) plus ancillary works at RNQ, NUQ & GHQ stations under Amrit Bharat Station Scheme.',
+    scope: [
+      'Foundation civil works for Foot Over Bridges (FOBs)',
+      'Fabrication, bolting, riveting, welding, painting & erection of FOB structural components',
+      'Related station ancillary works across Dhanbad, Kharagpur & Bhopal divisions',
+    ],
+    images: [
+      { imageUrl: '/images/projects/infra-hill-road.jpg', caption: 'Civil & structural infrastructure works', displayOrder: 1 },
+    ],
+  },
+  {
+    slug: 'dhanbad-coaching-sick-line-lhb',
+    title: 'Dhanbad Coaching Sick Line Upgradation for LHB Coach Maintenance',
+    category: 'INFRASTRUCTURE',
+    status: 'ONGOING',
+    client: 'Indian Railways (Dhanbad Division)',
+    location: 'Dhanbad (DHN / KLKE End Side)',
+    country: 'India',
+    capacity: 'LHB Coach Maintenance Pit Extensions',
+    financing: 'Composite Civil & Electrical EPC',
+    featured: false,
+    coverImage: '/images/projects/infra-jcb-excavation.jpg',
+    displayOrder: 13,
+    summary:
+      'Composite civil and electrical works for upgradation of the Dhanbad (DHN) coaching sick line for LHB coach maintenance, including pit extensions at KLKE end side.',
+    scope: [
+      'Composite civil engineering works & inspection pit extensions at KLKE end side',
+      'Electrical systems, workshop illumination & power utilities for LHB coach maintenance',
+    ],
+    images: [
+      { imageUrl: '/images/projects/infra-jcb-excavation.jpg', caption: 'Site excavation and civil works', displayOrder: 1 },
+    ],
+  },
+  {
+    slug: 'wpo-bhopal-lhb-coach-poh-phase-1',
+    title: 'CRWS Bhopal (Phase-I) — LHB Coach POH Facility Augmentation',
+    category: 'INFRASTRUCTURE',
+    status: 'ONGOING',
+    client: 'Indian Railways (CRWS Bhopal)',
+    location: 'Bhopal, Madhya Pradesh',
+    country: 'India',
+    capacity: 'LHB Coach POH Workshop',
+    financing: 'Composite Railway EPC',
+    featured: false,
+    coverImage: '/images/projects/infra-retaining-wall-2.jpg',
+    displayOrder: 14,
+    summary:
+      'Composite civil, electrical, and mechanical works for industrial sheds, track works, drainage, landscaping, electrification, and mechanical machinery at CRWS Bhopal.',
+    scope: [
+      'Construction of industrial sheds, ancillary buildings & railway track works',
+      'Stormwater drainage system, landscaping & electrification works',
+      'Procurement and commissioning of EOT cranes & mechanical plant machinery',
+    ],
+    images: [
+      { imageUrl: '/images/projects/infra-retaining-wall-2.jpg', caption: 'Civil structural and masonry works', displayOrder: 1 },
+    ],
+  },
+  {
+    slug: 'wpo-kharagpur-lhb-coach-poh-phase-2',
+    title: 'Kharagpur Workshop (Phase-II) — LHB Coach POH Augmentation',
+    category: 'INFRASTRUCTURE',
+    status: 'ONGOING',
+    client: 'South Eastern Railway (Kharagpur Workshop)',
+    location: 'Kharagpur, West Bengal',
+    country: 'India',
+    capacity: 'LHB Coach POH Phase II',
+    financing: 'Composite Railway EPC',
+    featured: false,
+    coverImage: '/images/projects/infra-hill-road.jpg',
+    displayOrder: 15,
+    summary:
+      'Construction of an industrial shed with PEB, inspection pit, ESS, track works, electrification, and procurement of mechanical machinery at Kharagpur Workshop.',
+    scope: [
+      'Industrial shed with Pre-Engineered Building (PEB), inspection pit & track works',
+      'Electric Sub-Station (ESS), electrification & industrial illumination',
+      'Procurement and commissioning of specialized mechanical workshop machinery',
+    ],
+    images: [
+      { imageUrl: '/images/projects/infra-hill-road.jpg', caption: 'Site grading and civil infrastructure works', displayOrder: 1 },
+    ],
+  },
+  {
+    slug: 'sifed-automatic-tmr-feed-factory',
+    title: 'SIFED Automatic Total Mixed Ration (TMR) Feed Factory',
+    category: 'AGRICULTURE',
+    status: 'ONGOING',
+    client: 'M/s SIFED & Ethnic Cows Pvt. Ltd.',
+    location: 'Uttarakhand',
+    country: 'India',
+    capacity: '25,000 MT/yr (Expandable to 50,000 MT)',
+    financing: 'Turnkey Industrial Agro Contract',
+    featured: false,
+    coverImage: '/images/projects/komenda-evaporators.jpg',
+    displayOrder: 16,
+    summary:
+      'Supply, installation, testing, and commissioning of an automated 25,000 MT annual capacity Total Mixed Ration cattle feed factory.',
+    scope: [
+      'Supply of baling section (Orkel Mc-850), quality control, mixing & conveyor systems',
+      'Complete mechanical installation for fully automatic TMR feed production unit',
+      'Internal electrical wiring, panel boards, meters & control wiring',
+      '1-month demonstration trial run & client operator training',
+    ],
+    images: [
+      { imageUrl: '/images/projects/komenda-evaporators.jpg', caption: 'Automated plant machinery & process line', displayOrder: 1 },
+    ],
+  },
+  {
+    slug: 'govt-polytechnic-barkot-uttarkashi',
+    title: 'Additional Institutional Blocks at Govt. Polytechnic, Barkot',
+    category: 'INFRASTRUCTURE',
+    status: 'ONGOING',
+    client: 'Uttarakhand Peyjal Sansadhan Vikas Nirman Nigam',
+    location: 'Barkot, Uttarkashi, Uttarakhand',
+    country: 'India',
+    capacity: 'Institutional Campus Expansion',
+    financing: 'State Public Works EPC',
+    featured: false,
+    coverImage: '/images/projects/infra-retaining-wall-1.jpg',
+    displayOrder: 17,
+    summary:
+      'Construction of additional academic blocks from foundation to finishing along with hill-slope retaining walls and approach road works.',
+    scope: [
+      'Building construction from foundation to finishing',
+      'Stone masonry retaining walls & slope stabilization',
+      'Approach road grading and campus civil infrastructure',
+    ],
+    images: [
+      { imageUrl: '/images/projects/infra-retaining-wall-1.jpg', caption: 'Stone retaining wall & hill road at Barkot site', displayOrder: 1 },
+      { imageUrl: '/images/projects/infra-retaining-wall-2.jpg', caption: 'Masonry retaining wall construction', displayOrder: 2 },
+    ],
+  },
+  {
+    slug: 'ali-sabieh-mining-phase-2-djibouti',
+    title: 'Ali Sabieh Cement Plant Phase II — Mining Equipment & Civil Works',
+    category: 'CHEMICALS_MINING',
+    status: 'ONGOING',
+    client: 'Ministry of Finance, Economy & Industry, Govt. of Djibouti',
+    location: 'Ali Sabieh',
+    country: 'Republic of Djibouti',
+    capacity: 'Quarry & Mining Infrastructure',
+    financing: 'Turnkey Supply & Civil Contract',
+    featured: false,
+    coverImage: '/images/projects/infra-jcb-excavation.jpg',
+    displayOrder: 18,
+    summary:
+      'Supply, transportation, site assembly, testing, and commissioning of mining equipment, survey instruments, RO plant, and quarry civil infrastructure.',
+    scope: [
+      'Supply of survey & geology instruments and preparation of mining plan',
+      'Civil works for mines office, workshop, garage, canteen, fencing & storage tanks',
+      'Primary jaw crusher, heavy mining equipment assembly & RO water plant',
+    ],
+    images: [
+      { imageUrl: '/images/projects/infra-jcb-excavation.jpg', caption: 'Earthmoving and site excavation works', displayOrder: 1 },
+    ],
+  },
+  {
+    slug: 'ethiopia-potash-mining-project',
+    title: 'Potash Mining Project — Federal Democratic Republic of Ethiopia',
+    category: 'CHEMICALS_MINING',
+    status: 'INVESTMENT',
+    client: 'Ministry of Mines & Energy, Govt. of Ethiopia',
+    location: 'Dallol / Afar Region',
+    country: 'Ethiopia',
+    capacity: 'US$1.5 Billion Investment Initiative',
+    financing: 'Direct Resource Concession (Signed 10 Dec 2007)',
+    featured: false,
+    coverImage: '/images/projects/infra-jcb-excavation.jpg',
+    displayOrder: 19,
+    summary:
+      'One of the largest investment initiatives initiated by an Indian company in Africa—a US$1.5 billion potash mining license signed with Ethiopia on 10 December 2007.',
+    scope: [
+      'Mining concession license executed with Ministry of Mines & Energy, Ethiopia',
+      'Geological exploration, drilling & resource development assessment',
+    ],
+    images: [
+      { imageUrl: '/images/projects/infra-jcb-excavation.jpg', caption: 'Field exploration & earthwork site', displayOrder: 1 },
+    ],
+  },
+];
+
+const SUGAR_PLANTS = [
+  { srNo: 1, plantName: 'Jaikisan Sahakari Sakhar Karkhana Ltd.', location: 'Yavatmal, Maharashtra', capacity: '2500 TCD' },
+  { srNo: 2, plantName: 'The Kisan Sahkari Chini Mills Ltd.', location: 'Sampurna Nagar, Lakhimpur Kheri, UP', capacity: '2500 TCD' },
+  { srNo: 3, plantName: 'The Kisan Sahakari Chini Mills Ltd.', location: 'Semikhera, Bareilly, UP', capacity: '2500 TCD' },
+  { srNo: 4, plantName: 'Shree Mahuva Pradesh Sahkari Khand Udyog Mandali Ltd.', location: 'Mahuva, Surat, Gujarat', capacity: '2500 TCD' },
+  { srNo: 5, plantName: 'The UP State Sugar Corporation Ltd.', location: 'Siswa Bazar, Gorakhpur, UP', capacity: '2500 TCD' },
+  { srNo: 6, plantName: 'Akola Zilla Sahakari Sakhar Karkhana Ltd.', location: 'Akola, Maharashtra', capacity: '2500 TCD' },
+  { srNo: 7, plantName: 'Ambadevi Sahakari Sakhar Karkhana Ltd.', location: 'Amravati, Maharashtra', capacity: '2500 TCD' },
+  { srNo: 8, plantName: 'Vadodara Dist. Co-operative Sugarcane Grower’s Union Ltd.', location: 'Vadodara, Gujarat', capacity: '2500 TCD' },
+  { srNo: 9, plantName: 'Padmashri Dr. V. V. Patil Sahakari Sakhar Karkhana Ltd.', location: 'Pravarnagar, Maharashtra', capacity: '4000 TCD' },
+  { srNo: 10, plantName: 'N.P.K.R.R. Co-operative Sugar Mills', location: 'Mayiladuthurai, Tamil Nadu', capacity: '1500 TCD' },
+  { srNo: 11, plantName: 'The Kisaan Sahakari Chini Mills Ltd.', location: 'Puranpur, Pilibhit, UP', capacity: '1250 TCD' },
+  { srNo: 12, plantName: 'Parner Sahakari Sakhar Karkhana Ltd.', location: 'Parner, Ahmednagar, Maharashtra', capacity: '1250 TCD' },
+  { srNo: 13, plantName: 'Shankar Sahakari Sakhar Karkhana', location: 'Nanded, Maharashtra', capacity: '1250 TCD' },
+  { srNo: 14, plantName: 'Nayagarh Co-operative Sugar Industries Ltd.', location: 'Nayagarh, Odisha', capacity: '1250 TCD' },
+  { srNo: 15, plantName: 'Tiruttani Co-operative Sugar Mills Ltd.', location: 'Tiruttani, Tamil Nadu', capacity: '1250 TCD' },
+  { srNo: 16, plantName: 'Ukai Pradesh Sahakari Khand Udyog Mandali Ltd.', location: 'Vyara, Gujarat', capacity: '1250 TCD' },
+  { srNo: 17, plantName: 'Someshwar Sahakari Sakhar Karkhana Niyamit', location: 'Chunchunkatte, Karnataka', capacity: '1250 TCD' },
+  { srNo: 18, plantName: 'The Shakari Sakhar Karkhana Niyamit', location: 'Aland, Gulbarga, Karnataka', capacity: '1250 TCD' },
+  { srNo: 19, plantName: 'The Majha Co-operative Mills Ltd.', location: 'Tarn Taran, Punjab', capacity: '1250 TCD' },
+  { srNo: 20, plantName: 'Sravasti Kisan Sahkari Chini Mills Ltd.', location: 'Nanpara, UP', capacity: '1250 TCD' },
+  { srNo: 21, plantName: 'Komenda Sugar Factory (Ministry of Trade & Industry)', location: 'KEEA District, Central Region, Ghana', capacity: '1250 TCD' },
+];
+
+const PAGES = [
+  {
+    slug: 'home',
+    title: 'Home',
+    heroTitle: 'Innovating Infrastructure, Uniting the World',
+    heroSubtitle:
+      'For 50 years since 1975, SEFTECH India Pvt. Ltd. has delivered ISO 9001:2015 certified turnkey EPC solutions across Power, Solar, Sugar & Cement Plants, Railways, T&D, and Agro-Processing in India, Africa, and Indian Ocean markets.',
+    heroImage: '/images/hero/hero-solar-seychelles.jpg',
+    metaTitle: 'SEFTECH India Pvt. Ltd. | Global EPC & Industrial Infrastructure',
+    metaDescription:
+      'ISO 9001:2015 certified EPC company (Est. 1975) delivering turnkey Power, Solar (up to 25 MW), Sugar & Cement Plants, Railways, and Agro-Processing projects.',
+    sections: {
+      welcomeHeading: 'Building Beyond Boundaries. Engineering Beyond Expectations.',
+      welcomeBody:
+        'For 50 years since our incorporation in 1975, SEFTECH India Private Limited has delivered benchmark-setting engineering, procurement, and construction solutions across global markets. From concept to commissioning, we maintain ISO 9001:2015 standards and rigorous safety protocols—executing turnkey projects across India, Ghana, Guinea-Bissau, Djibouti, and Seychelles.',
+      quote: 'Building beyond boundaries. Engineering beyond expectations.',
+    },
+  },
+  {
+    slug: 'about',
+    title: 'About Us',
+    subtitle: '50 Years of Engineering, Procurement & Construction Excellence (Est. 1975)',
+    heroTitle: 'About SEFTECH India Pvt. Ltd.',
+    heroSubtitle:
+      'ISO 9001:2015 certified global EPC partner with 50+ completed projects across India, Africa, and Indian Ocean markets.',
+    heroImage: '/images/projects/komenda-access-road.jpg',
+    metaTitle: 'About Us | SEFTECH India Pvt. Ltd.',
+    metaDescription:
+      'Learn about SEFTECH India Pvt. Ltd. (Est. 1975), ISO 9001:2015 certification, Mumbai & New Delhi offices, and global EPC footprint.',
+    sections: {
+      overview:
+        'For 50 years, SEFTECH India Private Limited has delivered engineering, procurement, and construction solutions across India and global markets. Headquartered in Mumbai with a Corporate Office in New Delhi, we pair ISO 9001:2015 quality systems with integrated project management, safety protocols, and EXIM Bank / G2G execution.',
+      mission:
+        'To emerge as a global leader in project management and infrastructure development and to achieve excellence through best practices across every sector SEFTECH operates in.',
+      belief:
+        'We do not succeed unless our customers do. Beginning with fabrication and advancing into multi-sector turnkey EPC execution, we foster long-term partnerships that transcend typical client relationships.',
+      responsibility:
+        'Our integrated project management systems and rigorous safety protocols define our work—ensuring occupational health, environmental stewardship, and infrastructure built to stand the test of time.',
+      roles: [
+        'EPC Contractor',
+        'Project Developer',
+        'Manufacturer (Partner Unit)',
+        'Operation & Maintenance',
+        'Technical Consultant',
+        'Service Provider',
+      ],
+    },
+  },
+  {
+    slug: 'services',
+    title: 'Our Services & Core Expertise',
+    subtitle: 'Integrated EPC Capabilities Across 11 Core Industrial Sectors',
+    heroTitle: 'Industry & Sector Expertise',
+    heroSubtitle:
+      'Customized turnkey EPC delivery across Sugar, Cement, Solar & Power, Transmission & Distribution, Railways, Infrastructure, Agro-Processing, and Tankages.',
+    heroImage: '/images/projects/komenda-process-hall.jpg',
+    metaTitle: 'Industry & Sector Expertise | SEFTECH India Pvt. Ltd.',
+    metaDescription:
+      'Explore SEFTECH EPC services across Sugar (1250–10,000+ TCD), Cement (300–1,250 TPD), Solar (up to 25 MW), T&D (400 kV–11 kV), Railways, and Agro-Processing.',
+    sections: {
+      whatWeDo: [
+        'Conceptualize Projects',
+        'Plan, Design & Engineer Projects',
+        'Carry out feasibility studies, EIA, and techno-economic surveys',
+        'Organise financial closures',
+        'Implement projects on turn-key basis through consortium partners of global repute',
+        'Support overall & industrial development of partner nations',
+        'Contribute significantly to social development in operating regions',
+      ],
+      coreSectors: [
+        'Sugar (1,250 – 10,000+ TCD)',
+        'Cement (300 – 1,250 TPD)',
+        'Railways & Heavy Engineering',
+        'Solar (up to 25 MW) & Power (up to 120 MW)',
+        'Transmission & Distribution (400 kV – 11 kV)',
+        'Agriculture & Food Processing',
+        'Infrastructure & Institutional Buildings',
+        'LPG & Oil Terminals / Tankages',
+        'Chemicals, Petrochemicals & Fertilisers',
+        'Mining & Construction Equipment',
+        'SME Development',
+      ],
+    },
+  },
+  {
+    slug: 'projects',
+    title: 'Projects Portfolio',
+    subtitle: '50+ Completed Turnkey Facilities, Ongoing Railway/Solar Works & Strategic Investments',
+    heroTitle: 'Delivered & Ongoing EPC Projects',
+    heroSubtitle:
+      'Proven execution across Ghana, Djibouti, Guinea-Bissau, Seychelles, Ethiopia, and pan-India public-sector undertakings.',
+    heroImage: '/images/projects/seychelles-rooftop-banner.jpg',
+    metaTitle: 'Projects Portfolio | SEFTECH India Pvt. Ltd.',
+    metaDescription:
+      'Browse SEFTECH completed and ongoing EPC projects including Komenda Sugar, Seychelles Solar, WCL 5 MW Solar, VSKP Loco Shed, Amrit Bharat FOBs, and IOCL Tankages.',
+    sections: {},
+  },
+  {
+    slug: 'infrastructure',
+    title: 'Infrastructure, Certifications & Capabilities',
+    subtitle: 'ISO 9001:2015 Certified Systems & Heavy Fabrication Facility (ATV Projects India Limited)',
+    heroTitle: 'Manufacturing, Quality & Technical Infrastructure',
+    heroSubtitle:
+      'Backed by ISO 9001:2015 certification, a 60+ skilled workforce, and a 200,000 sq. m. heavy fabrication facility on NH-2 (Mathura).',
+    heroImage: '/images/projects/komenda-evaporators.jpg',
+    metaTitle: 'Infrastructure & Capabilities | SEFTECH India Pvt. Ltd.',
+    metaDescription:
+      'ISO 9001:2015 certification, Bridge & Roof recognition, ATV heavy fabrication workshops, machinery capacities, and 21-plant sugar industry track record.',
+    sections: {
+      facilityName: 'ATV Projects India Limited',
+      facilityLocation:
+        'Main National Highway (NH-2) connecting Delhi – Agra – Bombay, Mathura, UP (160 km from Delhi, adjacent to railway siding)',
+      area: 'Approx. 200,000 sq. meters',
+      workforce: '500+ Workforce (Partner Unit) | 60+ SEFTECH Core Specialists',
+      primaryCollaborator: 'Setup in collaboration with IHI of Japan',
+      otherCollaborators: ['SEMT Pielstick, France', 'M Dedini, Brazil'],
+      approvals: [
+        'Toyo Engineers',
+        'F.L. Schmidt',
+        'Foster Wheeler',
+        'Andritz Hydro',
+        'Humboldt Wedag',
+        'ABB Lummus',
+        'Technip',
+        'Larsen & Toubro',
+        'Alstom Projects',
+        'Directorate of Boilers',
+        'Controller of Explosives',
+        'Ministry of Railways (RDSO)',
+      ],
+      workshopMachinery: [
+        '1000-Ton Hydraulic Press',
+        'Plate Bending Machine (100 mm Thick × 3 m Width)',
+        'CNC Profile Cutting (up to 250 mm)',
+        'Submerged Arc Welding (SAW) Machines with Rotators',
+        'Horizontal Boring Machine',
+        'Dedicated Heat Treatment Shop',
+        'Industrial Painting Shop',
+      ],
+      productRange: [
+        'Boilers, Pressure Vessels, LPG Bullets & Horton Spheres',
+        'Heavy & Medium Steel Structures and Bridges',
+        'Reactors, Distillation Columns & Heat Exchangers',
+        'Hydro Plant Distributors, Casings & Housings',
+        'Bunkers, Stacks & Towers',
+        'Tankages, LPG & Oil Terminals, and Cryogenic Vessels',
+        'Electrical Distribution Towers',
+        'Cement Kilns & Machinery',
+        'Sugar Plant Machinery',
+        'Cross-Country Fabricated Pipelines',
+      ],
+      certifications: [
+        {
+          standard: 'ISO 9001:2015 (SEFTECH India Pvt. Ltd.)',
+          scope:
+            'Quality Management System — Cert. No. E8-1621 (IIC / IVCB Europe), Current Issue: May 10, 2025 – May 09, 2028',
+        },
+        {
+          standard: 'Bridge & Roof Co. (India) Ltd. — Certificate of Appreciation',
+          scope:
+            'Dated June 1, 2024 — Highest Turnover in South Zone for FY 2023-24 (IOCL Lube Oil Project, Chennai)',
+        },
+        {
+          standard: 'OHSAS 18001:2007 & ISO 14001:2004 (Partner Facility)',
+          scope: 'Occupational Health, Safety & Environmental Management at ATV Projects India Ltd.',
+        },
+      ],
+    },
+  },
+  {
+    slug: 'contact',
+    title: 'Contact Us',
+    subtitle: 'Mumbai Registered Office & New Delhi Corporate Office',
+    heroTitle: 'Start a Project Conversation',
+    heroSubtitle:
+      'Reach our engineering and project exports teams in Mumbai or New Delhi for EPC proposals, tender partnerships, or industrial supply enquiries.',
+    heroImage: '/images/projects/seychelles-govt-rooftop.jpg',
+    metaTitle: 'Contact Us | SEFTECH India Pvt. Ltd.',
+    metaDescription:
+      'Contact SEFTECH India Pvt. Ltd. at Mumbai Registered Office (Andheri East) or New Delhi Corporate Office (Nehru Place).',
+    sections: {},
+  },
+];
+
+async function seed() {
+  console.log('Seeding SEFTECH database with latest brochure data...');
+
+  const passwordHash = await bcrypt.hash(env.adminPassword, 12);
+  await prisma.adminUser.upsert({
+    where: { email: env.adminEmail.toLowerCase() },
+    update: { passwordHash, name: 'SEFTECH Administrator' },
+    create: {
+      email: env.adminEmail.toLowerCase(),
+      passwordHash,
+      name: 'SEFTECH Administrator',
+      role: 'ADMIN',
+    },
+  });
+
+  const existingSetting = await prisma.siteSetting.findFirst();
+  const settingsData = {
+    companyName: 'SEFTECH India Pvt. Ltd.',
+    tagline: 'Innovating Infrastructure, Uniting the World',
+    incorporatedYear: 1975,
+    address: 'Keytuo Chemicals Compound, Kondivita, Andheri Kurla Road, Mumbai – 400059, India.',
+    corporateAddress: '1014, 1015, Hemkunt Chambers, 89, Nehru Place, New Delhi – 110019, India.',
+    phonePrimary: '+91-8104990021',
+    phoneSecondary: '+91-8104990027',
+    landline: '+91-22-28213902 / +91-22-28325218',
+    fax: '+91-22-28221662',
+    email: 'Info@Seftech.In',
+    linkedinUrl: 'https://www.linkedin.com/company/seftech-india-pvt-ltd/',
+    mapsUrl: 'https://maps.app.goo.gl/Q646sTq7uNgr9KFf7',
+    presentationUrl: '/docs/seftech-presentation.pdf',
+    footerAbout:
+      'For 50 years since 1975, SEFTECH India Pvt. Ltd. has delivered ISO 9001:2015 certified turnkey EPC solutions across Power, Solar, Sugar & Cement Plants, Railways, T&D, and Agro-Processing in India, Africa, and Indian Ocean markets.',
+  };
+
+  if (existingSetting) {
+    await prisma.siteSetting.update({ where: { id: existingSetting.id }, data: settingsData });
+  } else {
+    await prisma.siteSetting.create({ data: settingsData });
+  }
+
+  for (const page of PAGES) {
+    await prisma.pageContent.upsert({
+      where: { slug: page.slug },
+      update: page,
+      create: page,
+    });
+  }
+
+  for (const svc of SERVICES) {
+    await prisma.service.upsert({
+      where: { slug: svc.slug },
+      update: svc,
+      create: svc,
+    });
+  }
+
+  for (const proj of PROJECTS) {
+    const { images, ...projData } = proj;
+    const saved = await prisma.project.upsert({
+      where: { slug: projData.slug },
+      update: projData,
+      create: projData,
+    });
+    const imgCount = await prisma.projectImage.count({ where: { projectId: saved.id } });
+    if (imgCount === 0 && images?.length) {
+      await prisma.projectImage.createMany({
+        data: images.map((img) => ({ ...img, projectId: saved.id })),
+      });
+    }
+  }
+
+  const existingSugarCount = await prisma.sugarPlantRecord.count();
+  if (existingSugarCount === 0) {
+    await prisma.sugarPlantRecord.createMany({
+      data: SUGAR_PLANTS.map((r, idx) => ({ ...r, displayOrder: idx + 1 })),
+    });
+  }
+
+  const navCount = await prisma.navigationItem.count();
+  if (navCount === 0) {
+    await prisma.navigationItem.createMany({
+      data: [
+        { label: 'Home', path: '/', location: 'HEADER', displayOrder: 1 },
+        { label: 'About Us', path: '/about', location: 'HEADER', displayOrder: 2 },
+        { label: 'Services', path: '/services', location: 'HEADER', displayOrder: 3 },
+        { label: 'Projects', path: '/projects', location: 'HEADER', displayOrder: 4 },
+        { label: 'Infrastructure', path: '/infrastructure', location: 'HEADER', displayOrder: 5 },
+        { label: 'Contact Us', path: '/contact', location: 'HEADER', displayOrder: 6 },
+      ],
+    });
+  }
+
+  console.log('Seed completed successfully.');
+}
+
+seed()
+  .catch((err) => {
+    console.error('Seed failed:', err);
+    process.exit(1);
+  })
+  .finally(async () => {
+    await prisma.$disconnect();
+  });

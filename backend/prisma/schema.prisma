@@ -1,0 +1,154 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ProjectStatus {
+  COMPLETED
+  ONGOING
+  INVESTMENT
+}
+
+enum EnquiryStatus {
+  NEW
+  IN_REVIEW
+  RESPONDED
+  ARCHIVED
+}
+
+enum NavLocation {
+  HEADER
+  FOOTER_QUICK
+  FOOTER_SECTORS
+}
+
+model AdminUser {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  passwordHash String
+  name         String
+  role         String   @default("ADMIN")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model PageContent {
+  id              Int      @id @default(autoincrement())
+  slug            String   @unique
+  title           String
+  subtitle        String?
+  heroTitle       String?
+  heroSubtitle    String?
+  heroImage       String?
+  metaTitle       String?
+  metaDescription String?
+  sections        Json     @default("{}")
+  updatedAt       DateTime @updatedAt
+}
+
+model Service {
+  id           Int      @id @default(autoincrement())
+  slug         String   @unique
+  title        String
+  shortTitle   String?
+  category     String
+  summary      String
+  description  String
+  highlights   Json     @default("[]")
+  iconName     String   @default("Wrench")
+  imageUrl     String?
+  displayOrder Int      @default(0)
+  isPublished  Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Project {
+  id           Int            @id @default(autoincrement())
+  slug         String         @unique
+  title        String
+  category     String
+  status       ProjectStatus  @default(COMPLETED)
+  client       String
+  location     String
+  country      String
+  capacity     String?
+  financing    String?
+  summary      String
+  scope        Json           @default("[]")
+  featured     Boolean        @default(false)
+  coverImage   String?
+  displayOrder Int            @default(0)
+  isPublished  Boolean        @default(true)
+  images       ProjectImage[]
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+}
+
+model ProjectImage {
+  id           Int      @id @default(autoincrement())
+  projectId    Int
+  imageUrl     String
+  caption      String?
+  displayOrder Int      @default(0)
+  project      Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  createdAt    DateTime @default(now())
+}
+
+model ContactEnquiry {
+  id         Int           @id @default(autoincrement())
+  name       String
+  company    String?
+  email      String
+  phone      String
+  sector     String
+  subject    String?
+  message    String
+  status     EnquiryStatus @default(NEW)
+  adminNotes String?
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+}
+
+model SiteSetting {
+  id               Int      @id @default(autoincrement())
+  companyName      String   @default("SEFTECH India Pvt. Ltd.")
+  tagline          String   @default("Innovating Infrastructure, Uniting the World")
+  incorporatedYear Int      @default(1975)
+  address          String
+  corporateAddress String?
+  phonePrimary     String
+  phoneSecondary   String?
+  landline         String?
+  fax              String?
+  email            String
+  linkedinUrl      String?
+  mapsUrl          String?
+  presentationUrl  String?
+  footerAbout      String?
+  updatedAt        DateTime @updatedAt
+}
+
+model NavigationItem {
+  id           Int         @id @default(autoincrement())
+  label        String
+  path         String
+  location     NavLocation @default(HEADER)
+  parentId     Int?
+  displayOrder Int         @default(0)
+  isExternal   Boolean     @default(false)
+  isActive     Boolean     @default(true)
+}
+
+model SugarPlantRecord {
+  id           Int    @id @default(autoincrement())
+  srNo         Int
+  plantName    String
+  location     String
+  capacity     String
+  displayOrder Int    @default(0)
+}
