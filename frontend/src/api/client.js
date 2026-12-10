@@ -26,7 +26,8 @@ export async function apiRequest(path, options = {}) {
   });
 
   const contentType = res.headers.get('content-type') || '';
-  const payload = contentType.includes('application/json') ? await res.json() : await res.text();
+  const isJson = contentType.includes('application/json');
+  const payload = isJson ? await res.json() : await res.text();
 
   if (!res.ok) {
     const message =
@@ -37,6 +38,10 @@ export async function apiRequest(path, options = {}) {
     err.status = res.status;
     err.details = payload?.details;
     throw err;
+  }
+
+  if (!isJson) {
+    throw new Error('Backend API is not connected on this deployment.');
   }
 
   return payload;
