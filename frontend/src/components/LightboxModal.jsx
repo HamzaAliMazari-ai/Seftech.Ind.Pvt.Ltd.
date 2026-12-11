@@ -1,17 +1,27 @@
 import { useEffect } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { useSmoothScroll } from '../context/SmoothScrollContext';
 
 export default function LightboxModal({ photos, activeIndex, onClose, onNavigate }) {
+  const { pauseScroll, resumeScroll } = useSmoothScroll();
+
   useEffect(() => {
-    if (activeIndex === null) return;
+    if (activeIndex === null) {
+      resumeScroll();
+      return undefined;
+    }
+    pauseScroll();
     const onKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
       if (e.key === 'ArrowRight') onNavigate((activeIndex + 1) % photos.length);
       if (e.key === 'ArrowLeft') onNavigate((activeIndex - 1 + photos.length) % photos.length);
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeIndex, photos.length, onClose, onNavigate]);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      resumeScroll();
+    };
+  }, [activeIndex, photos.length, onClose, onNavigate, pauseScroll, resumeScroll]);
 
   if (activeIndex === null || !photos[activeIndex]) return null;
   const current = photos[activeIndex];
