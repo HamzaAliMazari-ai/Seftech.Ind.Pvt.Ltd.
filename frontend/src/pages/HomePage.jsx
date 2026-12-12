@@ -4,7 +4,6 @@ import {
   ArrowRight,
   Award,
   CheckCircle2,
-  FileDown,
   Layers,
   ShieldCheck,
 } from 'lucide-react';
@@ -115,17 +114,6 @@ export default function HomePage() {
               >
                 <span>Request Consultation</span>
               </Link>
-              {settings.presentationUrl && (
-                <a
-                  href={settings.presentationUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-3 text-sm font-medium text-teal-300 hover:text-white transition-colors"
-                >
-                  <FileDown className="h-4 w-4" />
-                  <span>Company Presentation</span>
-                </a>
-              )}
             </div>
           </div>
         </div>

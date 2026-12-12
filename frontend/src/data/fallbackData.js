@@ -296,7 +296,7 @@ export const FALLBACK_PROJECTS = [
     capacity: '100 HHP Locos | 65/25/15 MT Cranes',
     financing: 'Composite Railway EPC',
     featured: true,
-    coverImage: '/images/projects/vskp-diesel-loco-shed-100-hhp/01-picture1.jpg',
+    coverImage: '/images/projects/vskp-diesel-loco-shed-100-hhp/01-picture1.png',
     summary:
       'Turnkey railway infrastructure facility at VSKP Diesel Loco Shed including loco sheds, underground PITs, RCC culverts, PWay track works, substations, and heavy EOT cranes.',
     scope: [
@@ -306,7 +306,7 @@ export const FALLBACK_PROJECTS = [
       'Supply, installation & commissioning of S&T materials, tools and plant machinery',
     ],
     images: [
-      { id: 511, imageUrl: '/images/projects/vskp-diesel-loco-shed-100-hhp/01-picture1.jpg', caption: 'VSKP Diesel Loco Shed — Executed by SEFTECH India Pvt. Ltd.' },
+      { id: 511, imageUrl: '/images/projects/vskp-diesel-loco-shed-100-hhp/01-picture1.png', caption: 'VSKP Diesel Loco Shed — Executed by SEFTECH India Pvt. Ltd.' },
       { id: 512, imageUrl: '/images/projects/vskp-diesel-loco-shed-100-hhp/02-picture2.jpg', caption: 'VSKP Diesel Loco Shed Augmentation — Photo 2' },
       { id: 513, imageUrl: '/images/projects/vskp-diesel-loco-shed-100-hhp/03-picture3.jpg', caption: 'VSKP Diesel Loco Shed Augmentation — Photo 3' },
       { id: 514, imageUrl: '/images/projects/vskp-diesel-loco-shed-100-hhp/04-picture4.jpg', caption: 'VSKP Diesel Loco Shed Augmentation — Photo 4' },
@@ -671,7 +671,7 @@ export const GALLERY_PHOTOS = [
   { url: '/images/projects/komenda-sugar-factory-ghana/07-page_7_img_1.jpg', caption: 'Komenda Sugar Factory (1250 TCD) — Ghana' },
   { url: '/images/projects/komenda-sugar-factory-ghana/03-page_3_img_1.jpg', caption: 'Multi-Effect Evaporator Vessels — Komenda Sugar Factory' },
   { url: '/images/projects/600-tpd-cement-plant-djibouti/01-picture13.jpg', caption: '600 TPD Rotary Kiln Cement Plant — Ali Sabieh, Djibouti' },
-  { url: '/images/projects/vskp-diesel-loco-shed-100-hhp/01-picture1.jpg', caption: 'VSKP Diesel Loco Shed Augmentation — Visakhapatnam' },
+  { url: '/images/projects/vskp-diesel-loco-shed-100-hhp/01-picture1.png', caption: 'VSKP Diesel Loco Shed Augmentation — Visakhapatnam' },
   { url: '/images/projects/foreign-service-institute-accra-ghana/06-picture6.jpg', caption: 'Foreign Service Institute (G+3) — Accra, Ghana' },
   { url: '/images/projects/hafed-turmeric-spices-cold-store-complex/00-main.webp', caption: 'HAFED Turmeric & Spices Processing Complex — Aerial View' },
   { url: '/images/projects/rural-electrification-guinea-bissau/01-screenshot-2026-12-12-102328.png', caption: 'Rural Electrification & Solar Streetlights — Guinea-Bissau' },

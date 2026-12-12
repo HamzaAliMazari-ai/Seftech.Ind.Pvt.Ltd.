@@ -244,7 +244,7 @@ const PROJECTS = [
     capacity: '100 HHP Locos | 65/25/15 MT Cranes',
     financing: 'Composite Railway EPC',
     featured: true,
-    coverImage: '/images/projects/vskp-diesel-loco-shed-100-hhp/01-picture1.jpg',
+    coverImage: '/images/projects/vskp-diesel-loco-shed-100-hhp/01-picture1.png',
     displayOrder: 5,
     summary:
       'Turnkey railway infrastructure facility at VSKP Diesel Loco Shed including loco sheds, underground PITs, RCC culverts, PWay track works, substations, and heavy EOT cranes.',
@@ -255,7 +255,7 @@ const PROJECTS = [
       'Supply, installation & commissioning of S&T materials, tools and plant machinery',
     ],
     images: [
-      { imageUrl: '/images/projects/vskp-diesel-loco-shed-100-hhp/01-picture1.jpg', caption: 'VSKP Diesel Loco Shed — Executed by SEFTECH India Pvt. Ltd.', displayOrder: 1 },
+      { imageUrl: '/images/projects/vskp-diesel-loco-shed-100-hhp/01-picture1.png', caption: 'VSKP Diesel Loco Shed — Executed by SEFTECH India Pvt. Ltd.', displayOrder: 1 },
       { imageUrl: '/images/projects/vskp-diesel-loco-shed-100-hhp/02-picture2.jpg', caption: 'VSKP Diesel Loco Shed Augmentation — Photo 2', displayOrder: 2 },
       { imageUrl: '/images/projects/vskp-diesel-loco-shed-100-hhp/03-picture3.jpg', caption: 'VSKP Diesel Loco Shed Augmentation — Photo 3', displayOrder: 3 },
       { imageUrl: '/images/projects/vskp-diesel-loco-shed-100-hhp/04-picture4.jpg', caption: 'VSKP Diesel Loco Shed Augmentation — Photo 4', displayOrder: 4 },
