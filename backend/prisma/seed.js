@@ -684,7 +684,7 @@ const PAGES = [
   {
     slug: 'home',
     title: 'Home',
-    heroTitle: 'Innovating Infrastructure, Uniting the World',
+    heroTitle: 'Building beyond boundaries. Engineering beyond expectations.',
     heroSubtitle:
       'For 50 years since 1975, SEFTECH India Pvt. Ltd. has delivered ISO 9001:2015 certified turnkey EPC solutions across Power, Solar, Sugar & Cement Plants, Railways, T&D, and Agro-Processing in India, Africa, and Indian Ocean markets.',
     heroImage: '/images/hero/hero-solar-seychelles.jpg',
@@ -692,7 +692,7 @@ const PAGES = [
     metaDescription:
       'ISO 9001:2015 certified EPC company (Est. 1975) delivering turnkey Power, Solar (up to 25 MW), Sugar & Cement Plants, Railways, and Agro-Processing projects.',
     sections: {
-      welcomeHeading: 'Building Beyond Boundaries. Engineering Beyond Expectations.',
+      welcomeHeading: '50 Years of Multi-Sector EPC Engineering',
       welcomeBody:
         'For 50 years since our incorporation in 1975, SEFTECH India Private Limited has delivered benchmark-setting engineering, procurement, and construction solutions across global markets. From concept to commissioning, we maintain ISO 9001:2015 standards and rigorous safety protocols—executing turnkey projects across India, Ghana, Guinea-Bissau, Djibouti, and Seychelles.',
       quote: 'Building beyond boundaries. Engineering beyond expectations.',
@@ -882,7 +882,7 @@ async function seed() {
   const existingSetting = await prisma.siteSetting.findFirst();
   const settingsData = {
     companyName: 'SEFTECH India Pvt. Ltd.',
-    tagline: 'Innovating Infrastructure, Uniting the World',
+    tagline: 'Building beyond boundaries. Engineering beyond expectations.',
     incorporatedYear: 1975,
     address: 'Keytuo Chemicals Compound, Kondivita, Andheri Kurla Road, Mumbai – 400059, India.',
     corporateAddress: '1014, 1015, Hemkunt Chambers, 89, Nehru Place, New Delhi – 110019, India.',

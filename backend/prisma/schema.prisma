@@ -117,7 +117,7 @@ model ContactEnquiry {
 model SiteSetting {
   id               Int      @id @default(autoincrement())
   companyName      String   @default("SEFTECH India Pvt. Ltd.")
-  tagline          String   @default("Innovating Infrastructure, Uniting the World")
+  tagline          String   @default("Building beyond boundaries. Engineering beyond expectations.")
   incorporatedYear Int      @default(1975)
   address          String
   corporateAddress String?

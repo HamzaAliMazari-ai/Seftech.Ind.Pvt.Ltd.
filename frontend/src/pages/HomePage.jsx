@@ -53,14 +53,14 @@ export default function HomePage() {
   }, []);
 
   const heroTitle =
-    homeContent?.heroTitle || 'Innovating Infrastructure, Uniting the World';
+    homeContent?.heroTitle || 'Building beyond boundaries. Engineering beyond expectations.';
   const heroSubtitle =
     homeContent?.heroSubtitle ||
     'For 50 years since 1975, SEFTECH India Pvt. Ltd. has delivered ISO 9001:2015 certified turnkey EPC solutions across Power, Solar, Sugar & Cement Plants, Railways, T&D, and Agro-Processing in India, Africa, and Indian Ocean markets.';
   const heroImage = homeContent?.heroImage || '/images/hero/hero-solar-seychelles.jpg';
   const welcomeHeading =
     homeContent?.sections?.welcomeHeading ||
-    'Building Beyond Boundaries. Engineering Beyond Expectations.';
+    '50 Years of Multi-Sector EPC Engineering';
   const welcomeBody =
     homeContent?.sections?.welcomeBody ||
     'For 50 years since our incorporation in 1975, SEFTECH India Private Limited has delivered benchmark-setting engineering, procurement, and construction solutions across global markets. From concept to commissioning, we maintain ISO 9001:2015 standards and rigorous safety protocols—executing turnkey projects across India, Ghana, Guinea-Bissau, Djibouti, and Seychelles.';

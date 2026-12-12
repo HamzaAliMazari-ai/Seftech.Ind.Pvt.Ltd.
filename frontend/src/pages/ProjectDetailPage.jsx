@@ -98,11 +98,7 @@ export default function ProjectDetailPage() {
             {gallery.length > 0 && (
               <div className="space-y-3">
                 {/* Smooth Auto-Advancing Main Marquee / Carousel */}
-                <div
-                  className="relative aspect-[16/9] bg-navy-950 border border-slate-200 rounded-sm overflow-hidden group"
-                  onMouseEnter={() => setIsPaused(true)}
-                  onMouseLeave={() => setIsPaused(false)}
-                >
+                <div className="relative aspect-[16/9] bg-navy-950 border border-slate-200 rounded-sm overflow-hidden group">
                   {gallery.map((img, idx) => (
                     <img
                       key={img.imageUrl + idx}
@@ -123,11 +119,21 @@ export default function ProjectDetailPage() {
                       <button
                         type="button"
                         onClick={() => setIsPaused((p) => !p)}
-                        className="p-2 bg-navy-950/75 hover:bg-teal-600 text-white rounded-sm transition-colors"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-2 bg-navy-950/75 hover:bg-teal-600 text-white text-xs font-medium rounded-sm transition-colors"
                         aria-label={isPaused ? 'Play slideshow' : 'Pause slideshow'}
-                        title={isPaused ? 'Play slideshow' : 'Pause slideshow'}
+                        title={isPaused ? 'Resume slideshow' : 'Pause slideshow'}
                       >
-                        {isPaused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
+                        {isPaused ? (
+                          <>
+                            <Play className="h-3.5 w-3.5" />
+                            <span className="hidden sm:inline">Play</span>
+                          </>
+                        ) : (
+                          <>
+                            <Pause className="h-3.5 w-3.5" />
+                            <span className="hidden sm:inline">Pause</span>
+                          </>
+                        )}
                       </button>
                     )}
                     <button

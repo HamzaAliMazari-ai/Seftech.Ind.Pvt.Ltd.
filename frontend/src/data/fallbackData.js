@@ -1,6 +1,6 @@
 export const DEFAULT_SETTINGS = {
   companyName: 'SEFTECH India Pvt. Ltd.',
-  tagline: 'Innovating Infrastructure, Uniting the World',
+  tagline: 'Building beyond boundaries. Engineering beyond expectations.',
   incorporatedYear: 1975,
   address: 'Keytuo Chemicals Compound, Kondivita, Andheri Kurla Road, Mumbai – 400059, India.',
   corporateAddress: '1014, 1015, Hemkunt Chambers, 89, Nehru Place, New Delhi – 110019, India.',
