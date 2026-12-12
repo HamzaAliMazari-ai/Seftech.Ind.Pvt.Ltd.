@@ -28,55 +28,55 @@ export default function LightboxModal({ photos, activeIndex, onClose, onNavigate
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-navy-950/90 backdrop-blur-sm flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-navy-950/95 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
     >
       <div
-        className="relative max-w-4xl w-full bg-navy-900 border border-navy-700 rounded-sm overflow-hidden"
+        className="relative max-w-6xl w-[96vw] bg-navy-900 border border-navy-700 rounded-sm overflow-hidden shadow-2xl flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-3 right-3 z-10 p-2 bg-navy-950/80 text-white hover:bg-teal-600 rounded-sm transition-colors"
+          className="absolute top-3 right-3 z-20 p-2.5 bg-navy-950/85 text-white hover:bg-teal-600 rounded-sm transition-colors"
           aria-label="Close gallery"
         >
           <X className="h-5 w-5" />
         </button>
 
-        <div className="relative bg-black flex items-center justify-center max-h-[75vh]">
+        <div className="relative bg-navy-950 flex items-center justify-center w-full h-[76vh] sm:h-[83vh] p-2 sm:p-4">
           <img
             src={current.url || current.imageUrl}
             alt={current.caption || 'SEFTECH Project Photo'}
-            className="max-h-[75vh] w-auto object-contain"
+            className="w-full h-full object-contain select-none"
           />
           {photos.length > 1 && (
             <>
               <button
                 type="button"
                 onClick={() => onNavigate((activeIndex - 1 + photos.length) % photos.length)}
-                className="absolute left-3 p-2 bg-navy-950/75 text-white hover:bg-teal-600 rounded-sm transition-colors"
+                className="absolute left-3 sm:left-4 p-3 bg-navy-950/80 text-white hover:bg-teal-600 rounded-sm transition-colors border border-white/15"
                 aria-label="Previous photo"
               >
-                <ChevronLeft className="h-5 w-5" />
+                <ChevronLeft className="h-6 w-6" />
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate((activeIndex + 1) % photos.length)}
-                className="absolute right-3 p-2 bg-navy-950/75 text-white hover:bg-teal-600 rounded-sm transition-colors"
+                className="absolute right-3 sm:right-4 p-3 bg-navy-950/80 text-white hover:bg-teal-600 rounded-sm transition-colors border border-white/15"
                 aria-label="Next photo"
               >
-                <ChevronRight className="h-5 w-5" />
+                <ChevronRight className="h-6 w-6" />
               </button>
             </>
           )}
         </div>
 
-        <div className="px-5 py-3 flex items-center justify-between gap-4 text-sm text-slate-200 border-t border-navy-800">
-          <span>{current.caption || 'SEFTECH Project Site'}</span>
-          <span className="text-xs text-slate-400 tabular-nums">
+        <div className="px-5 py-3.5 flex items-center justify-between gap-4 text-sm text-slate-100 bg-navy-900 border-t border-navy-800">
+          <span className="font-medium truncate">{current.caption || 'SEFTECH Project Site'}</span>
+          <span className="text-xs text-slate-300 tabular-nums shrink-0">
             {activeIndex + 1} / {photos.length}
           </span>
         </div>

@@ -1,13 +1,18 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
   ArrowRight,
   Building,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Expand,
   Gauge,
   Landmark,
   MapPin,
+  Pause,
+  Play,
 } from 'lucide-react';
 import { apiRequest } from '../api/client';
 import { FALLBACK_PROJECTS, SECTOR_LABELS, STATUS_LABELS } from '../data/fallbackData';
@@ -20,9 +25,13 @@ export default function ProjectDetailPage() {
   const [project, setProject] = useState(() =>
     FALLBACK_PROJECTS.find((p) => p.slug === slug) || null
   );
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
   const [lightboxIdx, setLightboxIdx] = useState(null);
 
   useEffect(() => {
+    setActiveSlide(0);
+    setLightboxIdx(null);
     const local = FALLBACK_PROJECTS.find((p) => p.slug === slug);
     if (local) setProject(local);
 
@@ -33,11 +42,29 @@ export default function ProjectDetailPage() {
       .catch(() => {});
   }, [slug]);
 
+  const gallery = useMemo(() => {
+    if (!project) return [];
+    if (project.images && project.images.length > 0) return project.images;
+    if (project.coverImage) return [{ imageUrl: project.coverImage, caption: project.title }];
+    return [];
+  }, [project]);
+
+  useEffect(() => {
+    if (gallery.length <= 1 || isPaused || lightboxIdx !== null) return undefined;
+    const timer = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % gallery.length);
+    }, 3500);
+    return () => clearInterval(timer);
+  }, [gallery.length, isPaused, lightboxIdx]);
+
   if (!project) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-24 text-center">
         <h1 className="font-heading text-2xl font-bold text-navy-900">Project Not Found</h1>
-        <Link to="/projects" className="mt-4 inline-flex items-center gap-2 text-teal-700 font-semibold">
+        <Link
+          to="/projects"
+          className="mt-4 inline-flex items-center gap-2 text-teal-700 font-semibold"
+        >
           <ArrowLeft className="h-4 w-4" />
           <span>Back to Projects</span>
         </Link>
@@ -45,12 +72,7 @@ export default function ProjectDetailPage() {
     );
   }
 
-  const gallery =
-    project.images && project.images.length > 0
-      ? project.images
-      : project.coverImage
-      ? [{ imageUrl: project.coverImage, caption: project.title }]
-      : [];
+  const currentSlide = gallery[activeSlide] || gallery[0];
 
   return (
     <>
@@ -71,38 +93,120 @@ export default function ProjectDetailPage() {
 
       <section className="py-14 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          {/* Main Scope & Gallery */}
+          {/* Main Showcase Slideshow + Individual Thumbnails */}
           <div className="lg:col-span-8 space-y-8">
             {gallery.length > 0 && (
               <div className="space-y-3">
-                <button
-                  type="button"
-                  onClick={() => setLightboxIdx(0)}
-                  className="w-full aspect-[16/9] bg-slate-100 border border-slate-200 rounded-sm overflow-hidden block"
+                {/* Smooth Auto-Advancing Main Marquee / Carousel */}
+                <div
+                  className="relative aspect-[16/9] bg-navy-950 border border-slate-200 rounded-sm overflow-hidden group"
+                  onMouseEnter={() => setIsPaused(true)}
+                  onMouseLeave={() => setIsPaused(false)}
                 >
-                  <img
-                    src={gallery[0].imageUrl}
-                    alt={gallery[0].caption || project.title}
-                    className="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-300"
-                  />
-                </button>
-                {gallery.length > 1 && (
-                  <div className="grid grid-cols-4 gap-3">
-                    {gallery.slice(1).map((img, i) => (
+                  {gallery.map((img, idx) => (
+                    <img
+                      key={img.imageUrl + idx}
+                      src={img.imageUrl}
+                      alt={img.caption || project.title}
+                      onClick={() => setLightboxIdx(idx)}
+                      className={`absolute inset-0 w-full h-full object-cover cursor-pointer transition-all duration-700 ease-in-out ${
+                        idx === activeSlide
+                          ? 'opacity-100 scale-100 z-10'
+                          : 'opacity-0 scale-[1.02] z-0 pointer-events-none'
+                      }`}
+                    />
+                  ))}
+
+                  {/* Top Controls */}
+                  <div className="absolute top-3 right-3 z-20 flex items-center gap-2">
+                    {gallery.length > 1 && (
                       <button
-                        key={img.imageUrl + i}
                         type="button"
-                        onClick={() => setLightboxIdx(i + 1)}
-                        className="aspect-[4/3] bg-slate-100 border border-slate-200 rounded-sm overflow-hidden"
+                        onClick={() => setIsPaused((p) => !p)}
+                        className="p-2 bg-navy-950/75 hover:bg-teal-600 text-white rounded-sm transition-colors"
+                        aria-label={isPaused ? 'Play slideshow' : 'Pause slideshow'}
+                        title={isPaused ? 'Play slideshow' : 'Pause slideshow'}
                       >
-                        <img
-                          src={img.imageUrl}
-                          alt={img.caption || project.title}
-                          loading="lazy"
-                          className="w-full h-full object-cover hover:opacity-90"
-                        />
+                        {isPaused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
                       </button>
-                    ))}
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setLightboxIdx(activeSlide)}
+                      className="inline-flex items-center gap-1.5 px-2.5 py-2 bg-navy-950/75 hover:bg-teal-600 text-white text-xs font-medium rounded-sm transition-colors"
+                      aria-label="Open full view"
+                    >
+                      <Expand className="h-3.5 w-3.5" />
+                      <span className="hidden sm:inline">Enlarge</span>
+                    </button>
+                  </div>
+
+                  {/* Prev / Next Slide Arrows */}
+                  {gallery.length > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setActiveSlide((prev) => (prev - 1 + gallery.length) % gallery.length)
+                        }
+                        className="absolute left-3 top-1/2 -translate-y-1/2 z-20 p-2 bg-navy-950/70 hover:bg-teal-600 text-white rounded-sm transition-colors opacity-80 group-hover:opacity-100"
+                        aria-label="Previous slide"
+                      >
+                        <ChevronLeft className="h-5 w-5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setActiveSlide((prev) => (prev + 1) % gallery.length)}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 z-20 p-2 bg-navy-950/70 hover:bg-teal-600 text-white rounded-sm transition-colors opacity-80 group-hover:opacity-100"
+                        aria-label="Next slide"
+                      >
+                        <ChevronRight className="h-5 w-5" />
+                      </button>
+                    </>
+                  )}
+
+                  {/* Caption & Slide Counter Bar */}
+                  <div className="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-navy-950/90 via-navy-950/60 to-transparent px-4 py-3 flex items-center justify-between gap-4 text-white">
+                    <p className="text-xs sm:text-sm font-medium truncate">
+                      {currentSlide?.caption || project.title}
+                    </p>
+                    <span className="text-xs text-slate-200 tabular-nums shrink-0">
+                      {activeSlide + 1} / {gallery.length}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Individual Selectable Thumbnails (Click to Enlarge) */}
+                {gallery.length > 1 && (
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between text-xs text-slate-500">
+                      <span>Project Gallery ({gallery.length} photos)</span>
+                      <span>Click any thumbnail to view larger</span>
+                    </div>
+                    <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2.5">
+                      {gallery.map((img, i) => (
+                        <button
+                          key={img.imageUrl + i}
+                          type="button"
+                          onClick={() => {
+                            setActiveSlide(i);
+                            setLightboxIdx(i);
+                          }}
+                          className={`group relative aspect-[4/3] bg-slate-100 rounded-sm overflow-hidden border transition-all ${
+                            i === activeSlide
+                              ? 'border-teal-600 ring-2 ring-teal-500/50'
+                              : 'border-slate-200 hover:border-teal-500'
+                          }`}
+                        >
+                          <img
+                            src={img.imageUrl}
+                            alt={img.caption || project.title}
+                            loading="lazy"
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                          />
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 )}
               </div>
@@ -230,7 +334,10 @@ export default function ProjectDetailPage() {
         photos={gallery}
         activeIndex={lightboxIdx}
         onClose={() => setLightboxIdx(null)}
-        onNavigate={(next) => setLightboxIdx(next)}
+        onNavigate={(next) => {
+          setActiveSlide(next);
+          setLightboxIdx(next);
+        }}
       />
     </>
   );

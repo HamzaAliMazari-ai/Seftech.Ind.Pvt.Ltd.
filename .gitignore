@@ -4,4 +4,5 @@ build
 .env
 backend/uploads/*
 !backend/uploads/.gitkeep
+frontend/public/images/pictures_sef/
 *.log

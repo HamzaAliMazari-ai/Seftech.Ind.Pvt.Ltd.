@@ -131,7 +131,7 @@ const PROJECTS = [
     capacity: '1250 TCD + 3 MW Co-Generation',
     financing: 'Government-to-Government / EXIM Bank Protocol',
     featured: true,
-    coverImage: '/images/sectors/industrial-sugar.jpg',
+    coverImage: '/images/projects/komenda-sugar-factory-ghana/07-page_7_img_1.jpg',
     displayOrder: 1,
     summary:
       'Turnkey design, engineering, procurement, erection, and commissioning of a 1250 TCD sulphurless white sugar plant with a 3 MW bagasse co-generation unit and complete civil infrastructure.',
@@ -143,10 +143,13 @@ const PROJECTS = [
       'Internal roads, electrification, plumbing & drainage works',
     ],
     images: [
-      { imageUrl: '/images/sectors/industrial-sugar.jpg', caption: 'Komenda Sugar Factory exterior & chimney', displayOrder: 1 },
-      { imageUrl: '/images/projects/komenda-access-road.jpg', caption: 'Plant access road, weighbridge & structural sheds', displayOrder: 2 },
-      { imageUrl: '/images/projects/komenda-evaporators.jpg', caption: 'Evaporator vessels & process piping', displayOrder: 3 },
-      { imageUrl: '/images/projects/komenda-process-hall.jpg', caption: 'Multi-level sugar processing hall & conveyors', displayOrder: 4 },
+      { imageUrl: '/images/projects/komenda-sugar-factory-ghana/07-page_7_img_1.jpg', caption: 'Komenda Sugar Factory & 3 MW Co-Generation Exterior — Ghana', displayOrder: 1 },
+      { imageUrl: '/images/projects/komenda-sugar-factory-ghana/02-page_2_img_1.jpg', caption: 'Cane Milling & Juice Extraction Section', displayOrder: 2 },
+      { imageUrl: '/images/projects/komenda-sugar-factory-ghana/03-page_3_img_1.jpg', caption: 'Multi-Effect Evaporator Vessels', displayOrder: 3 },
+      { imageUrl: '/images/projects/komenda-sugar-factory-ghana/04-page_4_img_1.jpg', caption: 'Sugar Boiling & Process House Equipment', displayOrder: 4 },
+      { imageUrl: '/images/projects/komenda-sugar-factory-ghana/05-page_5_img_1.jpg', caption: 'Centrifugal & Process Utility Platform', displayOrder: 5 },
+      { imageUrl: '/images/projects/komenda-sugar-factory-ghana/06-page_6_img_1.jpg', caption: 'Multi-Level Process Hall & Sugar Conveyor', displayOrder: 6 },
+      { imageUrl: '/images/projects/komenda-sugar-factory-ghana/01-page_1_img_1.jpg', caption: 'Foundation Stone Plaque Laid by President of Ghana (2014)', displayOrder: 7 },
     ],
   },
   {
@@ -213,7 +216,7 @@ const PROJECTS = [
     capacity: '600 TPD Rotary Kiln',
     financing: 'Consortium of SEFTECH & Saboo Engineers',
     featured: true,
-    coverImage: '/images/projects/komenda-process-hall.jpg',
+    coverImage: '/images/projects/600-tpd-cement-plant-djibouti/01-picture13.jpg',
     displayOrder: 4,
     summary:
       'Turnkey design, supply, civil works, erection, and commissioning of a 600 TPD rotary kiln cement plant with modern pollution control systems from limestone crushing to packing.',
@@ -224,7 +227,10 @@ const PROJECTS = [
       'Associated civil engineering & electrical works',
     ],
     images: [
-      { imageUrl: '/images/projects/komenda-process-hall.jpg', caption: 'Heavy industrial processing structure', displayOrder: 1 },
+      { imageUrl: '/images/projects/600-tpd-cement-plant-djibouti/01-picture13.jpg', caption: '600 TPD Rotary Kiln Cement Plant, Ali Sabieh — View 1', displayOrder: 1 },
+      { imageUrl: '/images/projects/600-tpd-cement-plant-djibouti/02-picture14.jpg', caption: '600 TPD Rotary Kiln Cement Plant, Ali Sabieh — View 2', displayOrder: 2 },
+      { imageUrl: '/images/projects/600-tpd-cement-plant-djibouti/03-picture15.jpg', caption: '600 TPD Rotary Kiln Cement Plant, Ali Sabieh — View 3', displayOrder: 3 },
+      { imageUrl: '/images/projects/600-tpd-cement-plant-djibouti/04-picture16.jpg', caption: '600 TPD Rotary Kiln Cement Plant, Ali Sabieh — View 4', displayOrder: 4 },
     ],
   },
   {
@@ -238,7 +244,7 @@ const PROJECTS = [
     capacity: '100 HHP Locos | 65/25/15 MT Cranes',
     financing: 'Composite Railway EPC',
     featured: true,
-    coverImage: '/images/sectors/infrastructure.jpg',
+    coverImage: '/images/projects/vskp-diesel-loco-shed-100-hhp/01-picture1.jpg',
     displayOrder: 5,
     summary:
       'Turnkey railway infrastructure facility at VSKP Diesel Loco Shed including loco sheds, underground PITs, RCC culverts, PWay track works, substations, and heavy EOT cranes.',
@@ -249,7 +255,17 @@ const PROJECTS = [
       'Supply, installation & commissioning of S&T materials, tools and plant machinery',
     ],
     images: [
-      { imageUrl: '/images/sectors/infrastructure.jpg', caption: 'Railway infrastructure & field engineering', displayOrder: 1 },
+      { imageUrl: '/images/projects/vskp-diesel-loco-shed-100-hhp/01-picture1.jpg', caption: 'VSKP Diesel Loco Shed — Executed by SEFTECH India Pvt. Ltd.', displayOrder: 1 },
+      { imageUrl: '/images/projects/vskp-diesel-loco-shed-100-hhp/02-picture2.jpg', caption: 'VSKP Diesel Loco Shed Augmentation — Photo 2', displayOrder: 2 },
+      { imageUrl: '/images/projects/vskp-diesel-loco-shed-100-hhp/03-picture3.jpg', caption: 'VSKP Diesel Loco Shed Augmentation — Photo 3', displayOrder: 3 },
+      { imageUrl: '/images/projects/vskp-diesel-loco-shed-100-hhp/04-picture4.jpg', caption: 'VSKP Diesel Loco Shed Augmentation — Photo 4', displayOrder: 4 },
+      { imageUrl: '/images/projects/vskp-diesel-loco-shed-100-hhp/05-picture5.jpg', caption: 'VSKP Diesel Loco Shed Augmentation — Photo 5', displayOrder: 5 },
+      { imageUrl: '/images/projects/vskp-diesel-loco-shed-100-hhp/06-picture6.jpg', caption: 'VSKP Diesel Loco Shed Augmentation — Photo 6', displayOrder: 6 },
+      { imageUrl: '/images/projects/vskp-diesel-loco-shed-100-hhp/07-picture7.jpg', caption: 'VSKP Diesel Loco Shed Augmentation — Photo 7', displayOrder: 7 },
+      { imageUrl: '/images/projects/vskp-diesel-loco-shed-100-hhp/08-picture8.jpg', caption: 'VSKP Diesel Loco Shed Augmentation — Photo 8', displayOrder: 8 },
+      { imageUrl: '/images/projects/vskp-diesel-loco-shed-100-hhp/09-picture9.jpg', caption: 'VSKP Diesel Loco Shed Augmentation — Photo 9', displayOrder: 9 },
+      { imageUrl: '/images/projects/vskp-diesel-loco-shed-100-hhp/10-picture10.jpg', caption: 'VSKP Diesel Loco Shed Augmentation — Photo 10', displayOrder: 10 },
+      { imageUrl: '/images/projects/vskp-diesel-loco-shed-100-hhp/11-picture11.jpg', caption: 'VSKP Diesel Loco Shed Augmentation — Photo 11', displayOrder: 11 },
     ],
   },
   {
@@ -287,7 +303,7 @@ const PROJECTS = [
     capacity: '5 MW Generation | 132 km 30 kV',
     financing: 'EXIM Bank / Team 9 Protocol',
     featured: false,
-    coverImage: '/images/projects/seychelles-ground-wide.jpg',
+    coverImage: '/images/projects/rural-electrification-guinea-bissau/01-screenshot-2026-12-12-102328.png',
     displayOrder: 7,
     summary:
       '5 MW diesel power generation station, 4 substations, 132 km of 30 kV transmission line, and distribution across 5 towns supplying ~5,000 houses plus solar streetlights.',
@@ -298,7 +314,15 @@ const PROJECTS = [
       'Supply & installation of solar streetlights, vehicles, office equipment & operator training',
     ],
     images: [
-      { imageUrl: '/images/projects/seychelles-ground-wide.jpg', caption: 'Power & renewable infrastructure deployment', displayOrder: 1 },
+      { imageUrl: '/images/projects/rural-electrification-guinea-bissau/01-screenshot-2026-12-12-102328.png', caption: 'Rural Electrification & 30 kV Distribution, Guinea-Bissau — View 1', displayOrder: 1 },
+      { imageUrl: '/images/projects/rural-electrification-guinea-bissau/02-screenshot-2026-12-12-102343.png', caption: 'Rural Electrification & 30 kV Distribution, Guinea-Bissau — View 2', displayOrder: 2 },
+      { imageUrl: '/images/projects/rural-electrification-guinea-bissau/03-screenshot-2026-12-12-102356.png', caption: 'Rural Electrification & 30 kV Distribution, Guinea-Bissau — View 3', displayOrder: 3 },
+      { imageUrl: '/images/projects/rural-electrification-guinea-bissau/04-screenshot-2026-12-12-102409.png', caption: 'Rural Electrification & 30 kV Distribution, Guinea-Bissau — View 4', displayOrder: 4 },
+      { imageUrl: '/images/projects/rural-electrification-guinea-bissau/05-screenshot-2026-12-12-102422.png', caption: 'Rural Electrification & 30 kV Distribution, Guinea-Bissau — View 5', displayOrder: 5 },
+      { imageUrl: '/images/projects/rural-electrification-guinea-bissau/06-screenshot-2026-12-12-102452.png', caption: 'Rural Electrification & 30 kV Distribution, Guinea-Bissau — View 6', displayOrder: 6 },
+      { imageUrl: '/images/projects/rural-electrification-guinea-bissau/07-screenshot-2026-12-12-102506.png', caption: 'Rural Electrification & 30 kV Distribution, Guinea-Bissau — View 7', displayOrder: 7 },
+      { imageUrl: '/images/projects/rural-electrification-guinea-bissau/08-screenshot-2026-12-12-102524.png', caption: 'Rural Electrification & 30 kV Distribution, Guinea-Bissau — View 8', displayOrder: 8 },
+      { imageUrl: '/images/projects/rural-electrification-guinea-bissau/09-screenshot-2026-12-12-102908.png', caption: 'Rural Electrification & 30 kV Distribution, Guinea-Bissau — View 9', displayOrder: 9 },
     ],
   },
   {
@@ -312,7 +336,7 @@ const PROJECTS = [
     capacity: '1,000 kg/hr Mango | 500 kg/hr Tomato',
     financing: 'Team 9 Protocol',
     featured: false,
-    coverImage: '/images/sectors/agriculture.jpg',
+    coverImage: '/images/projects/mango-tomato-processing-plant-guinea-bissau/01_p1_canning_section_safim.jpg',
     displayOrder: 8,
     summary:
       'Composite agro-processing plant featuring 1,000 kg/hr mango juice and 500 kg/hr tomato paste processing lines with captive power, tractors, pumps, and civil infrastructure.',
@@ -322,7 +346,30 @@ const PROJECTS = [
       'Civil construction, structural sheds, laboratory & administrative offices',
     ],
     images: [
-      { imageUrl: '/images/sectors/agriculture.jpg', caption: 'Agricultural development & field mechanization', displayOrder: 1 },
+      { imageUrl: '/images/projects/mango-tomato-processing-plant-guinea-bissau/01_p1_canning_section_safim.jpg', caption: 'Canning Section Safim — Guinea-Bissau', displayOrder: 1 },
+      { imageUrl: '/images/projects/mango-tomato-processing-plant-guinea-bissau/02_p1_can_seamer_machine_safim.jpg', caption: 'Can Seamer Machine Safim — Guinea-Bissau', displayOrder: 2 },
+      { imageUrl: '/images/projects/mango-tomato-processing-plant-guinea-bissau/03_p1_tomato_mango_crushing_processing.jpg', caption: 'Tomato Mango Crushing Processing — Guinea-Bissau', displayOrder: 3 },
+      { imageUrl: '/images/projects/mango-tomato-processing-plant-guinea-bissau/04_p1_utilities.jpg', caption: 'Utilities — Guinea-Bissau', displayOrder: 4 },
+      { imageUrl: '/images/projects/mango-tomato-processing-plant-guinea-bissau/05_p1_pm_inspecting_laboratory_qa.jpg', caption: 'PM Inspecting Laboratory QA — Guinea-Bissau', displayOrder: 5 },
+      { imageUrl: '/images/projects/mango-tomato-processing-plant-guinea-bissau/06_p1_dignitaries_trial_run_visit.jpg', caption: 'Dignitaries Trial Run Visit — Guinea-Bissau', displayOrder: 6 },
+      { imageUrl: '/images/projects/mango-tomato-processing-plant-guinea-bissau/07_p2_pm_agriculture_minister_trial_run.jpg', caption: 'PM Agriculture Minister Trial Run — Guinea-Bissau', displayOrder: 7 },
+      { imageUrl: '/images/projects/mango-tomato-processing-plant-guinea-bissau/08_p2_jcbl_filler_section.jpg', caption: 'CBL Filler Section — Guinea-Bissau', displayOrder: 8 },
+      { imageUrl: '/images/projects/mango-tomato-processing-plant-guinea-bissau/09_p2_blending_tank.jpg', caption: 'Blending Tank — Guinea-Bissau', displayOrder: 9 },
+      { imageUrl: '/images/projects/mango-tomato-processing-plant-guinea-bissau/10_p2_cooking_kettle.jpg', caption: 'Cooking Kettle — Guinea-Bissau', displayOrder: 10 },
+      { imageUrl: '/images/projects/mango-tomato-processing-plant-guinea-bissau/11_p2_automatic_bottle_filling_machine_1.jpg', caption: 'Automatic Bottle Filling Machine 1 — Guinea-Bissau', displayOrder: 11 },
+      { imageUrl: '/images/projects/mango-tomato-processing-plant-guinea-bissau/12_p2_automatic_bottle_filling_machine_2.jpg', caption: 'Automatic Bottle Filling Machine 2 — Guinea-Bissau', displayOrder: 12 },
+      { imageUrl: '/images/projects/mango-tomato-processing-plant-guinea-bissau/13_p2_bottling_line_safim.jpg', caption: 'Bottling Line Safim — Guinea-Bissau', displayOrder: 13 },
+      { imageUrl: '/images/projects/mango-tomato-processing-plant-guinea-bissau/14_p2_pm_with_trainee_engineer.jpg', caption: 'PM With Trainee Engineer — Guinea-Bissau', displayOrder: 14 },
+      { imageUrl: '/images/projects/mango-tomato-processing-plant-guinea-bissau/15_p3_dignitaries_visit_safim_plant.jpg', caption: 'Dignitaries Visit Safim Plant — Guinea-Bissau', displayOrder: 15 },
+      { imageUrl: '/images/projects/mango-tomato-processing-plant-guinea-bissau/16_p3_plant_rear_area_view.jpg', caption: 'Plant Rear Area View — Guinea-Bissau', displayOrder: 16 },
+      { imageUrl: '/images/projects/mango-tomato-processing-plant-guinea-bissau/17_p3_plant_front_area_view.jpg', caption: 'Plant Front Area View — Guinea-Bissau', displayOrder: 17 },
+      { imageUrl: '/images/projects/mango-tomato-processing-plant-guinea-bissau/18_p3_reception_delivery_area_laboratory.jpg', caption: 'Reception Delivery Area Laboratory — Guinea-Bissau', displayOrder: 18 },
+      { imageUrl: '/images/projects/mango-tomato-processing-plant-guinea-bissau/19_p4_plant_rear_area_view.jpg', caption: 'Plant Rear Area View — Guinea-Bissau', displayOrder: 19 },
+      { imageUrl: '/images/projects/mango-tomato-processing-plant-guinea-bissau/20_p4_plant_area_view_front.jpg', caption: 'Plant Area View Front — Guinea-Bissau', displayOrder: 20 },
+      { imageUrl: '/images/projects/mango-tomato-processing-plant-guinea-bissau/21_p4_plant_back_area_view.jpg', caption: 'Plant Back Area View — Guinea-Bissau', displayOrder: 21 },
+      { imageUrl: '/images/projects/mango-tomato-processing-plant-guinea-bissau/22_p4_plant_and_greenhouse_view_1.jpg', caption: 'Plant And Greenhouse View 1 — Guinea-Bissau', displayOrder: 22 },
+      { imageUrl: '/images/projects/mango-tomato-processing-plant-guinea-bissau/23_p4_lab_area_safim.jpg', caption: 'Lab Area Safim — Guinea-Bissau', displayOrder: 23 },
+      { imageUrl: '/images/projects/mango-tomato-processing-plant-guinea-bissau/24_p4_plant_and_greenhouse_view_2.jpg', caption: 'Plant And Greenhouse View 2 — Guinea-Bissau', displayOrder: 24 },
     ],
   },
   {
@@ -336,7 +383,7 @@ const PROJECTS = [
     capacity: '3 MT/day Oil | 2.4 MT/day Powder',
     financing: 'Turnkey Agro-Processing EPC',
     featured: false,
-    coverImage: '/images/projects/komenda-access-road.jpg',
+    coverImage: '/images/projects/hafed-turmeric-spices-cold-store-complex/00-main.webp',
     displayOrder: 9,
     summary:
       'Design, manufacture, supply, installation, testing, and commissioning of a 3 MT/day Turmeric Oil Extraction Plant, 2.4 MT/day Turmeric Powder Plant, automated packaging, cold store, and multi-spices processing.',
@@ -346,7 +393,16 @@ const PROJECTS = [
       'Consumer-ready automated packaging lines & integrated cold storage facility',
     ],
     images: [
-      { imageUrl: '/images/projects/komenda-access-road.jpg', caption: 'Agro-processing facility & industrial sheds', displayOrder: 1 },
+      { imageUrl: '/images/projects/hafed-turmeric-spices-cold-store-complex/00-main.webp', caption: 'HAFED Spices & Cold Store Complex — Aerial View', displayOrder: 1 },
+      { imageUrl: '/images/projects/hafed-turmeric-spices-cold-store-complex/02-picture1.jpg', caption: 'HAFED Turmeric & Spices Processing Facility — Photo 2', displayOrder: 2 },
+      { imageUrl: '/images/projects/hafed-turmeric-spices-cold-store-complex/03-picture2.jpg', caption: 'HAFED Turmeric & Spices Processing Facility — Photo 3', displayOrder: 3 },
+      { imageUrl: '/images/projects/hafed-turmeric-spices-cold-store-complex/04-picture3.jpg', caption: 'HAFED Turmeric & Spices Processing Facility — Photo 4', displayOrder: 4 },
+      { imageUrl: '/images/projects/hafed-turmeric-spices-cold-store-complex/05-picture4.jpg', caption: 'HAFED Turmeric & Spices Processing Facility — Photo 5', displayOrder: 5 },
+      { imageUrl: '/images/projects/hafed-turmeric-spices-cold-store-complex/06-picture5.jpg', caption: 'HAFED Turmeric & Spices Processing Facility — Photo 6', displayOrder: 6 },
+      { imageUrl: '/images/projects/hafed-turmeric-spices-cold-store-complex/07-picture6.jpg', caption: 'HAFED Turmeric & Spices Processing Facility — Photo 7', displayOrder: 7 },
+      { imageUrl: '/images/projects/hafed-turmeric-spices-cold-store-complex/08-picture7.jpg', caption: 'HAFED Turmeric & Spices Processing Facility — Photo 8', displayOrder: 8 },
+      { imageUrl: '/images/projects/hafed-turmeric-spices-cold-store-complex/09-picture8.jpg', caption: 'HAFED Turmeric & Spices Processing Facility — Photo 9', displayOrder: 9 },
+      { imageUrl: '/images/projects/hafed-turmeric-spices-cold-store-complex/10-picture9.jpg', caption: 'HAFED Turmeric & Spices Processing Facility — Photo 10', displayOrder: 10 },
     ],
   },
   {
@@ -383,7 +439,7 @@ const PROJECTS = [
     capacity: 'G+3 RCC Institutional Complex',
     financing: 'Turnkey Building EPC',
     featured: false,
-    coverImage: '/images/projects/infra-retaining-wall-1.jpg',
+    coverImage: '/images/projects/foreign-service-institute-accra-ghana/06-picture6.jpg',
     displayOrder: 11,
     summary:
       'Turnkey structural design, G+3 RCC civil construction, MEP services, supply, installation, and commissioning of the Foreign Service Institute in Accra.',
@@ -392,7 +448,18 @@ const PROJECTS = [
       'Architectural facade, MEP works, interior finishing & commissioning',
     ],
     images: [
-      { imageUrl: '/images/projects/infra-retaining-wall-1.jpg', caption: 'Civil infrastructure & site development', displayOrder: 1 },
+      { imageUrl: '/images/projects/foreign-service-institute-accra-ghana/06-picture6.jpg', caption: 'Completed G+3 Foreign Service Institute Building — Front Facade, Accra', displayOrder: 1 },
+      { imageUrl: '/images/projects/foreign-service-institute-accra-ghana/07-picture7.jpg', caption: 'Completed G+3 Foreign Service Institute — Side Elevation', displayOrder: 2 },
+      { imageUrl: '/images/projects/foreign-service-institute-accra-ghana/08-picture8.jpg', caption: 'Handing-Over Ceremony & India–Ghana EXIM Banner', displayOrder: 3 },
+      { imageUrl: '/images/projects/foreign-service-institute-accra-ghana/09-picture9.jpg', caption: 'Foreign Service Institute Construction & Interior Works — Photo 4', displayOrder: 4 },
+      { imageUrl: '/images/projects/foreign-service-institute-accra-ghana/10-picture10.jpg', caption: 'Foreign Service Institute Construction & Interior Works — Photo 5', displayOrder: 5 },
+      { imageUrl: '/images/projects/foreign-service-institute-accra-ghana/11-picture11.jpg', caption: 'Official Key Handing-Over Ceremony — Accra, Ghana', displayOrder: 6 },
+      { imageUrl: '/images/projects/foreign-service-institute-accra-ghana/12-picture12.jpg', caption: 'Handover Delegation at Foreign Service Institute Entrance', displayOrder: 7 },
+      { imageUrl: '/images/projects/foreign-service-institute-accra-ghana/01-picture1.jpg', caption: 'Foreign Service Institute Construction & Interior Works — Photo 8', displayOrder: 8 },
+      { imageUrl: '/images/projects/foreign-service-institute-accra-ghana/02-picture2.jpg', caption: 'Foreign Service Institute Construction & Interior Works — Photo 9', displayOrder: 9 },
+      { imageUrl: '/images/projects/foreign-service-institute-accra-ghana/03-picture3.jpg', caption: 'Foreign Service Institute Construction & Interior Works — Photo 10', displayOrder: 10 },
+      { imageUrl: '/images/projects/foreign-service-institute-accra-ghana/04-picture4.jpg', caption: 'Foreign Service Institute Construction & Interior Works — Photo 11', displayOrder: 11 },
+      { imageUrl: '/images/projects/foreign-service-institute-accra-ghana/05-picture5.jpg', caption: 'Foreign Service Institute Construction & Interior Works — Photo 12', displayOrder: 12 },
     ],
   },
   {
@@ -860,8 +927,8 @@ async function seed() {
       update: projData,
       create: projData,
     });
-    const imgCount = await prisma.projectImage.count({ where: { projectId: saved.id } });
-    if (imgCount === 0 && images?.length) {
+    if (images?.length) {
+      await prisma.projectImage.deleteMany({ where: { projectId: saved.id } });
       await prisma.projectImage.createMany({
         data: images.map((img) => ({ ...img, projectId: saved.id })),
       });
