@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
   ChevronDown,
   FileDown,
@@ -10,6 +10,7 @@ import {
   X,
 } from 'lucide-react';
 import { useSite } from '../context/SiteContext';
+import { useSmoothScroll } from '../context/SmoothScrollContext';
 
 const PROJECT_SUBLINKS = [
   { label: 'All Projects', to: '/projects' },
@@ -22,8 +23,17 @@ const PROJECT_SUBLINKS = [
 
 export default function Navbar() {
   const { settings } = useSite();
+  const { pathname } = useLocation();
+  const { scrollToTop } = useSmoothScroll();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [projectsOpen, setProjectsOpen] = useState(false);
+
+  const handleHomeClick = () => {
+    setMobileOpen(false);
+    if (pathname === '/') {
+      scrollToTop({ smooth: true });
+    }
+  };
 
   const navLinkClass = ({ isActive }) =>
     `text-sm font-medium transition-colors py-2 ${
@@ -86,7 +96,7 @@ export default function Navbar() {
 
       {/* Main Navigation */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-        <Link to="/" className="flex items-center gap-3 shrink-0" onClick={() => setMobileOpen(false)}>
+        <Link to="/" className="flex items-center gap-3 shrink-0" onClick={handleHomeClick}>
           <img
             src="/images/brand/logo.png"
             alt="SEFTECH India Pvt. Ltd."
@@ -96,7 +106,7 @@ export default function Navbar() {
 
         {/* Desktop Links */}
         <nav className="hidden lg:flex items-center gap-7" aria-label="Primary Navigation">
-          <NavLink to="/" end className={navLinkClass}>
+          <NavLink to="/" end className={navLinkClass} onClick={handleHomeClick}>
             Home
           </NavLink>
           <NavLink to="/about" className={navLinkClass}>
@@ -182,7 +192,7 @@ export default function Navbar() {
               key={item.to}
               to={item.to}
               end={item.to === '/'}
-              onClick={() => setMobileOpen(false)}
+              onClick={() => (item.to === '/' ? handleHomeClick() : setMobileOpen(false))}
               className={({ isActive }) =>
                 `block px-3 py-2.5 text-sm font-medium rounded-sm ${
                   isActive ? 'bg-teal-50 text-teal-700' : 'text-navy-900 hover:bg-slate-50'
@@ -195,7 +205,7 @@ export default function Navbar() {
           <div className="pt-3 border-t border-slate-100">
             <Link
               to="/contact"
-              onClick={() => setMobileOpen(false)}
+              onClick={() => (item.to === '/' ? handleHomeClick() : setMobileOpen(false))}
               className="block w-full text-center px-4 py-2.5 text-sm font-semibold text-white bg-teal-600 hover:bg-teal-700 rounded-sm"
             >
               Enquiry Now

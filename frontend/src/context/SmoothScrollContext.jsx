@@ -43,11 +43,12 @@ export function SmoothScrollProvider({ children }) {
     };
   }, []);
 
-  const scrollToTop = useCallback(() => {
+  const scrollToTop = useCallback((options = {}) => {
+    const smooth = Boolean(options?.smooth);
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(0, { immediate: true });
+      lenisRef.current.scrollTo(0, { immediate: !smooth });
     } else {
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
     }
   }, []);
 

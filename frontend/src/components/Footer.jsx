@@ -1,23 +1,36 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { ArrowUpRight, FileDown, Linkedin, Mail, MapPin, Phone } from 'lucide-react';
 import { useSite } from '../context/SiteContext';
+import { useSmoothScroll } from '../context/SmoothScrollContext';
 
 export default function Footer() {
   const { settings } = useSite();
+  const { pathname } = useLocation();
+  const { scrollToTop } = useSmoothScroll();
   const year = new Date().getFullYear();
+
+  const handleHomeClick = () => {
+    if (pathname === '/') {
+      scrollToTop({ smooth: true });
+    }
+  };
 
   return (
     <footer className="bg-navy-950 text-slate-300 border-t border-navy-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
         {/* Column 1: Brand & Overview */}
         <div className="space-y-4">
-          <div className="inline-block bg-white px-3 py-1.5 rounded-sm">
+          <Link
+            to="/"
+            onClick={handleHomeClick}
+            className="inline-block bg-white px-3 py-1.5 rounded-sm hover:opacity-95 transition-opacity"
+          >
             <img
               src="/images/brand/logo.png"
               alt="SEFTECH India Pvt. Ltd."
               className="h-8 w-auto object-contain"
             />
-          </div>
+          </Link>
           <p className="text-xs font-semibold uppercase tracking-wider text-teal-400">
             {settings.tagline}
           </p>
@@ -65,6 +78,7 @@ export default function Footer() {
               <li key={item.to}>
                 <Link
                   to={item.to}
+                  onClick={item.to === '/' ? handleHomeClick : undefined}
                   className="text-slate-300 hover:text-teal-400 transition-colors"
                 >
                   {item.label}
@@ -90,6 +104,7 @@ export default function Footer() {
               <li key={item.to}>
                 <Link
                   to={item.to}
+                  onClick={item.to === '/' ? handleHomeClick : undefined}
                   className="text-slate-300 hover:text-teal-400 transition-colors"
                 >
                   {item.label}
