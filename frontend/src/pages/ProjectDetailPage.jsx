@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
   ArrowRight,
@@ -20,8 +20,22 @@ import PageHeader from '../components/PageHeader';
 import LightboxModal from '../components/LightboxModal';
 import SEOHead from '../components/SEOHead';
 
+const STATUS_BADGE = {
+  COMPLETED: 'bg-teal-50 text-teal-700 border-teal-200',
+  ONGOING: 'bg-amber-50 text-amber-800 border-amber-200',
+  INVESTMENT: 'bg-navy-50 text-navy-700 border-navy-200',
+};
+
 export default function ProjectDetailPage() {
   const { slug } = useParams();
+  const { state } = useLocation();
+  const fromSearch = state?.fromProjectsSearch || '';
+  const backToProjects = `/projects${fromSearch}`;
+  const backStatus = new URLSearchParams(fromSearch).get('status');
+  const backLabel =
+    backStatus && STATUS_LABELS[backStatus]
+      ? `Back to ${STATUS_LABELS[backStatus]} Projects`
+      : 'Back to Projects';
   const [project, setProject] = useState(() =>
     FALLBACK_PROJECTS.find((p) => p.slug === slug) || null
   );
@@ -62,11 +76,11 @@ export default function ProjectDetailPage() {
       <div className="max-w-4xl mx-auto px-4 py-24 text-center">
         <h1 className="font-heading text-2xl font-bold text-navy-900">Project Not Found</h1>
         <Link
-          to="/projects"
+          to={backToProjects}
           className="mt-4 inline-flex items-center gap-2 text-teal-700 font-semibold"
         >
           <ArrowLeft className="h-4 w-4" />
-          <span>Back to Projects</span>
+          <span>{backLabel}</span>
         </Link>
       </div>
     );
@@ -85,14 +99,24 @@ export default function ProjectDetailPage() {
         title={project.title}
         subtitle={project.summary}
         breadcrumbs={[
-          { label: 'Projects', to: '/projects' },
+          { label: 'Projects', to: backToProjects },
           { label: project.title },
         ]}
         backgroundImage={project.coverImage || gallery[0]?.imageUrl}
       />
 
       <section className="py-14 bg-white border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-6">
+            <Link
+              to={backToProjects}
+              className="inline-flex items-center gap-2 text-sm font-semibold text-teal-700 hover:text-navy-900 transition-colors"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              <span>{backLabel}</span>
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Main Showcase Slideshow + Individual Thumbnails */}
           <div className="lg:col-span-8 space-y-8">
             {gallery.length > 0 && (
@@ -261,7 +285,11 @@ export default function ProjectDetailPage() {
                   <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 block">
                     Execution Status
                   </span>
-                  <span className="inline-block mt-1 px-2.5 py-0.5 text-xs font-semibold bg-teal-50 text-teal-700 border border-teal-200 rounded-sm">
+                  <span
+                    className={`inline-block mt-1 px-2.5 py-0.5 text-xs font-semibold border rounded-sm ${
+                      STATUS_BADGE[project.status] || STATUS_BADGE.COMPLETED
+                    }`}
+                  >
                     {STATUS_LABELS[project.status] || project.status}
                   </span>
                 </div>
@@ -333,6 +361,7 @@ export default function ProjectDetailPage() {
               </Link>
             </div>
           </aside>
+        </div>
         </div>
       </section>
 

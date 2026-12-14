@@ -20,20 +20,12 @@ const STATUS_KEYS = ['ALL', 'COMPLETED', 'ONGOING', 'INVESTMENT'];
 
 export default function ProjectsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const initialCat = searchParams.get('category') || 'ALL';
-  const [category, setCategory] = useState(
-    CATEGORY_KEYS.includes(initialCat) ? initialCat : 'ALL'
-  );
-  const [status, setStatus] = useState('ALL');
-  const [search, setSearch] = useState('');
+  const rawCat = searchParams.get('category') || 'ALL';
+  const rawStatus = searchParams.get('status') || 'ALL';
+  const category = CATEGORY_KEYS.includes(rawCat) ? rawCat : 'ALL';
+  const status = STATUS_KEYS.includes(rawStatus) ? rawStatus : 'ALL';
+  const search = searchParams.get('q') || '';
   const [projects, setProjects] = useState(FALLBACK_PROJECTS);
-
-  useEffect(() => {
-    const paramCat = searchParams.get('category') || 'ALL';
-    if (CATEGORY_KEYS.includes(paramCat)) {
-      setCategory(paramCat);
-    }
-  }, [searchParams]);
 
   useEffect(() => {
     apiRequest('/api/public/projects')
@@ -43,15 +35,21 @@ export default function ProjectsPage() {
       .catch(() => {});
   }, []);
 
-  const handleCategoryChange = (nextCat) => {
-    setCategory(nextCat);
-    if (nextCat === 'ALL') {
-      searchParams.delete('category');
-    } else {
-      searchParams.set('category', nextCat);
-    }
-    setSearchParams(searchParams, { replace: true });
+  const updateParams = (updates) => {
+    const next = new URLSearchParams(searchParams);
+    Object.entries(updates).forEach(([key, value]) => {
+      if (!value || value === 'ALL') {
+        next.delete(key);
+      } else {
+        next.set(key, value);
+      }
+    });
+    setSearchParams(next, { replace: true });
   };
+
+  const handleCategoryChange = (nextCat) => updateParams({ category: nextCat });
+  const handleStatusChange = (nextStatus) => updateParams({ status: nextStatus });
+  const handleSearchChange = (nextQuery) => updateParams({ q: nextQuery });
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -107,7 +105,7 @@ export default function ProjectsPage() {
               <input
                 type="search"
                 value={search}
-                onChange={(e) => setSearch(e.target.value)}
+                onChange={(e) => handleSearchChange(e.target.value)}
                 placeholder="Search project, client, country..."
                 className="w-full pl-9 pr-3.5 py-2 text-sm bg-white border border-slate-300 rounded-sm focus:outline-none focus:border-teal-600"
               />
@@ -124,7 +122,7 @@ export default function ProjectsPage() {
                 <button
                   key={st}
                   type="button"
-                  onClick={() => setStatus(st)}
+                  onClick={() => handleStatusChange(st)}
                   className={`px-3 py-1 text-xs font-medium rounded-sm border transition-colors ${
                     status === st
                       ? 'bg-teal-600 text-white border-teal-600'
@@ -152,11 +150,7 @@ export default function ProjectsPage() {
               </p>
               <button
                 type="button"
-                onClick={() => {
-                  handleCategoryChange('ALL');
-                  setStatus('ALL');
-                  setSearch('');
-                }}
+                onClick={() => setSearchParams({}, { replace: true })}
                 className="mt-3 text-sm font-semibold text-teal-700 hover:underline"
               >
                 Reset Filters

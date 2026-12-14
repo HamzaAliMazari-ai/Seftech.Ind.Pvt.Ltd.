@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, MapPin } from 'lucide-react';
 import { SECTOR_LABELS, STATUS_LABELS } from '../data/fallbackData';
 
@@ -9,12 +9,18 @@ const STATUS_BADGE = {
 };
 
 export default function ProjectCard({ project }) {
+  const { pathname, search } = useLocation();
+  const linkState = pathname === '/projects' && search ? { fromProjectsSearch: search } : undefined;
   const imageSrc =
     project.coverImage || project.images?.[0]?.imageUrl || '/images/sectors/industrial-sugar.jpg';
 
   return (
     <article className="group bg-white border border-slate-200 rounded-sm overflow-hidden flex flex-col hover:border-teal-500/60 hover:shadow-card transition-all">
-      <Link to={`/projects/${project.slug}`} className="relative aspect-[4/3] overflow-hidden bg-slate-100">
+      <Link
+        to={`/projects/${project.slug}`}
+        state={linkState}
+        className="relative aspect-[4/3] overflow-hidden bg-slate-100"
+      >
         <img
           src={imageSrc}
           alt={project.title}
@@ -41,7 +47,9 @@ export default function ProjectCard({ project }) {
         </div>
 
         <h3 className="font-heading text-lg font-semibold text-navy-900 leading-snug mb-2 group-hover:text-teal-700 transition-colors">
-          <Link to={`/projects/${project.slug}`}>{project.title}</Link>
+          <Link to={`/projects/${project.slug}`} state={linkState}>
+            {project.title}
+          </Link>
         </h3>
 
         <p className="text-sm text-slate-600 leading-relaxed line-clamp-3 mb-4 flex-1">
@@ -55,6 +63,7 @@ export default function ProjectCard({ project }) {
           </span>
           <Link
             to={`/projects/${project.slug}`}
+            state={linkState}
             className="inline-flex items-center gap-1 font-semibold text-navy-800 hover:text-teal-600 shrink-0"
           >
             <span>Details</span>
