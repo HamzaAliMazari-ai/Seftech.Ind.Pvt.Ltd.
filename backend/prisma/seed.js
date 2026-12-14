@@ -874,14 +874,14 @@ const PAGES = [
   {
     slug: 'contact',
     title: 'Contact Us',
-    subtitle: 'Mumbai Registered Office & New Delhi Corporate Office',
+    subtitle: 'Mumbai Registered Office',
     heroTitle: 'Start a Project Conversation',
     heroSubtitle:
-      'Reach our engineering and project exports teams in Mumbai or New Delhi for EPC proposals, tender partnerships, or industrial supply enquiries.',
+      'Reach our engineering and project exports team in Mumbai for EPC proposals, tender partnerships, or industrial supply enquiries.',
     heroImage: '/images/projects/seychelles-govt-rooftop.jpg',
     metaTitle: 'Contact Us | SEFTECH India Pvt. Ltd.',
     metaDescription:
-      'Contact SEFTECH India Pvt. Ltd. at Mumbai Registered Office (Andheri East) or New Delhi Corporate Office (Nehru Place).',
+      'Contact SEFTECH India Pvt. Ltd. at our Mumbai Registered Office (Andheri East).',
     sections: {},
   },
 ];
@@ -907,10 +907,10 @@ async function seed() {
     tagline: 'Building beyond boundaries. Engineering beyond expectations.',
     incorporatedYear: 1975,
     address: 'Keytuo Chemicals Compound, Kondivita, Andheri Kurla Road, Mumbai – 400059, India.',
-    corporateAddress: '1014, 1015, Hemkunt Chambers, 89, Nehru Place, New Delhi – 110019, India.',
+    corporateAddress: null,
     phonePrimary: '+91-8104990021',
     phoneSecondary: '+91-8104990027',
-    landline: '+91-22-28213902 / +91-22-28325218',
+    landline: null,
     fax: '+91-22-28221662',
     email: 'Info@Seftech.In',
     linkedinUrl: 'https://www.linkedin.com/company/seftech-india-pvt-ltd/',

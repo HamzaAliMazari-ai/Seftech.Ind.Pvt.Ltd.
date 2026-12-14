@@ -114,10 +114,10 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* Column 4: Registered & Corporate Offices */}
+        {/* Column 4: Registered Office */}
         <div>
           <h3 className="font-heading text-sm font-semibold uppercase tracking-wider text-white mb-4">
-            Our Offices
+            Registered Office
           </h3>
           <ul className="space-y-3 text-sm">
             <li className="flex items-start gap-2.5">
@@ -129,19 +129,6 @@ export default function Footer() {
                 <span className="text-xs leading-relaxed text-slate-300">{settings.address}</span>
               </div>
             </li>
-            {settings.corporateAddress && (
-              <li className="flex items-start gap-2.5">
-                <MapPin className="h-4 w-4 text-teal-400 shrink-0 mt-0.5" />
-                <div>
-                  <span className="block text-[11px] font-semibold uppercase tracking-wider text-teal-400">
-                    Corporate Office (New Delhi)
-                  </span>
-                  <span className="text-xs leading-relaxed text-slate-300">
-                    {settings.corporateAddress}
-                  </span>
-                </div>
-              </li>
-            )}
             <li className="flex items-start gap-2.5">
               <Phone className="h-4 w-4 text-teal-400 shrink-0 mt-0.5" />
               <div className="space-y-0.5 tabular-nums">
@@ -149,9 +136,6 @@ export default function Footer() {
                   {settings.phonePrimary}
                   {settings.phoneSecondary ? ` / ${settings.phoneSecondary}` : ''}
                 </a>
-                {settings.landline && (
-                  <p className="text-xs text-slate-400">Tel: {settings.landline}</p>
-                )}
               </div>
             </li>
             <li className="flex items-center gap-2.5">

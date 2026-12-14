@@ -1,4 +1,4 @@
-import { ArrowUpRight, Building2, Mail, MapPin, Phone, Printer } from 'lucide-react';
+import { ArrowUpRight, Mail, MapPin, Phone, Printer } from 'lucide-react';
 import { useSite } from '../context/SiteContext';
 import PageHeader from '../components/PageHeader';
 import EnquiryForm from '../components/EnquiryForm';
@@ -11,11 +11,11 @@ export default function ContactPage() {
     <>
       <SEOHead
         title="Contact Us"
-        description="Contact SEFTECH India Pvt. Ltd. at our Registered Office in Mumbai or Corporate Office in Nehru Place, New Delhi."
+        description="Contact SEFTECH India Pvt. Ltd. at our Registered Office in Andheri East, Mumbai."
       />
       <PageHeader
         title="Contact SEFTECH India Pvt. Ltd."
-        subtitle="Connect with our Registered Office in Mumbai or Corporate Office in New Delhi for EPC proposals, tender collaborations, and industrial supply mandates."
+        subtitle="Connect with our Registered Office in Mumbai for EPC proposals, tender collaborations, and industrial supply mandates."
         breadcrumbs={[{ label: 'Contact Us' }]}
         backgroundImage="/images/projects/seychelles-govt-rooftop.jpg"
       />
@@ -26,10 +26,10 @@ export default function ContactPage() {
           <div className="lg:col-span-5 space-y-4">
             <div>
               <span className="text-xs font-bold uppercase tracking-widest text-teal-600">
-                Office Locations
+                Office Location
               </span>
               <h2 className="font-heading text-2xl font-bold text-navy-900 mt-1">
-                Mumbai &amp; New Delhi Offices
+                Mumbai Registered Office
               </h2>
             </div>
 
@@ -54,20 +54,6 @@ export default function ContactPage() {
               </div>
             </div>
 
-            {settings.corporateAddress && (
-              <div className="p-5 bg-slate-50 border border-slate-200 rounded-sm flex items-start gap-3.5">
-                <Building2 className="h-5 w-5 text-teal-600 shrink-0 mt-0.5" />
-                <div>
-                  <h3 className="font-heading text-sm font-bold text-navy-900">
-                    Corporate Office (New Delhi)
-                  </h3>
-                  <p className="mt-1 text-sm text-slate-600 leading-relaxed">
-                    {settings.corporateAddress}
-                  </p>
-                </div>
-              </div>
-            )}
-
             <div className="p-5 bg-slate-50 border border-slate-200 rounded-sm flex items-start gap-3.5">
               <Phone className="h-5 w-5 text-teal-600 shrink-0 mt-0.5" />
               <div className="space-y-1 text-sm">
@@ -76,9 +62,6 @@ export default function ContactPage() {
                   Mobile: {settings.phonePrimary}
                   {settings.phoneSecondary ? `, ${settings.phoneSecondary}` : ''}
                 </p>
-                {settings.landline && (
-                  <p className="text-slate-600 tabular-nums">Landline: {settings.landline}</p>
-                )}
               </div>
             </div>
 

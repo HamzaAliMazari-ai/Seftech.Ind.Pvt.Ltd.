@@ -489,19 +489,13 @@ export default function HomePage() {
             </h2>
             <p className="text-slate-600 leading-relaxed">
               Whether evaluating greenfield sugar/cement plants, solar and T&amp;D installations,
-              composite railway works, or agro-processing complexes, our Mumbai and New Delhi
-              teams are ready to assist.
+              composite railway works, or agro-processing complexes, our Mumbai engineering team is
+              ready to assist.
             </p>
             <div className="pt-2 space-y-2 text-sm text-slate-700">
               <p>
                 <strong className="text-navy-900">Registered Office:</strong> {settings.address}
               </p>
-              {settings.corporateAddress && (
-                <p>
-                  <strong className="text-navy-900">Corporate Office:</strong>{' '}
-                  {settings.corporateAddress}
-                </p>
-              )}
               <p className="tabular-nums">
                 <strong className="text-navy-900">Phone:</strong> {settings.phonePrimary}
                 {settings.phoneSecondary ? ` / ${settings.phoneSecondary}` : ''}
