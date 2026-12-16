@@ -1,9 +1,81 @@
 import { useEffect, useState } from 'react';
-import { Award, CheckCircle2, Factory, ShieldCheck, Wrench } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight, Award, CheckCircle2, Factory, ShieldCheck, Wrench } from 'lucide-react';
 import { apiRequest } from '../api/client';
-import { FALLBACK_SUGAR_PLANTS } from '../data/fallbackData';
 import PageHeader from '../components/PageHeader';
 import SEOHead from '../components/SEOHead';
+
+const SUGAR_EQUIPMENT_GALLERY = [
+  {
+    imageUrl: '/images/infrastructure/sugar-mill-tandem.jpg',
+    title: 'Cane Milling Tandem & Carrier',
+    caption: 'Heavy cane preparation, milling house & overhead EOT crane bay',
+  },
+  {
+    imageUrl: '/images/infrastructure/sugar-evaporation-house.jpg',
+    title: 'Evaporation House',
+    caption: 'Multi-effect insulated evaporator vessels & vapour piping',
+  },
+  {
+    imageUrl: '/images/infrastructure/sugar-heat-exchanger.jpg',
+    title: 'Heavy Process Equipment Fabrication',
+    caption: 'Tubular juice heaters, pans & shop-tested pressure vessels',
+  },
+];
+
+const GHANA_COMMISSIONS = [
+  {
+    imageUrl: '/images/infrastructure/ghana-komenda-sugar.jpg',
+    title: 'Komenda Sugar Plant',
+    meta: '1,250 TCD Sulphurless • 3 MW Cogeneration • Ministry of Trade & Industry',
+    to: '/projects/komenda-sugar-factory-ghana',
+  },
+  {
+    imageUrl: '/images/infrastructure/ghana-sugarcane-nursery.jpg',
+    title: 'Sugarcane Nursery',
+    meta: '125 Acres • Mechanised Farming Pilot',
+    to: '/projects/komenda-sugar-factory-ghana',
+  },
+  {
+    imageUrl: '/images/infrastructure/ghana-foreign-service-institute.jpg',
+    title: 'Foreign Service Institute',
+    meta: 'G+3 Turnkey Construction • Accra',
+    to: '/projects/foreign-service-institute-accra-ghana',
+  },
+];
+
+const TURNKEY_STAGES = [
+  {
+    stage: '01',
+    title: 'Feasibility',
+    detail: 'Site and technology selection, EIA, Techno-economic study.',
+  },
+  {
+    stage: '02',
+    title: 'Engineering',
+    detail: 'Process design, Detailed engineering, Drawings for approval.',
+  },
+  {
+    stage: '03',
+    title: 'Manufacture',
+    detail: 'In-group fabrication of critical equipment and structures.',
+  },
+  {
+    stage: '04',
+    title: 'Construction',
+    detail: 'Civil, Structural, Mechanical, Electrical and Piping.',
+  },
+  {
+    stage: '05',
+    title: 'Commissioning',
+    detail: 'Trials, Performance run, Training and Handover.',
+  },
+  {
+    stage: '06',
+    title: 'Aftercare',
+    detail: 'Operations support, Maintenance and Spares.',
+  },
+];
 
 const DEFAULT_INFRA = {
   eyebrow: 'Heavy Engineering & Fabrication',
@@ -76,16 +148,10 @@ const DEFAULT_INFRA = {
 
 export default function InfrastructurePage() {
   const [page, setPage] = useState(null);
-  const [sugarPlants, setSugarPlants] = useState(FALLBACK_SUGAR_PLANTS);
 
   useEffect(() => {
     apiRequest('/api/public/pages/infrastructure')
       .then((res) => setPage(res.page))
-      .catch(() => { });
-    apiRequest('/api/public/sugar-plants')
-      .then((res) => {
-        if (res.records?.length) setSugarPlants(res.records);
-      })
       .catch(() => { });
   }, []);
 
@@ -246,45 +312,161 @@ export default function InfrastructurePage() {
         </div>
       </section>
 
-      {/* Sugar Plants by the Group */}
-      <section className="py-16 bg-slate-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-8">
-            <span className="text-xs font-bold uppercase tracking-widest text-teal-600">
-              Sugar Industry Experience
-            </span>
-            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-navy-900 mt-1">
-              Sugar Plants Delivered by the Group
-            </h2>
-            <p className="mt-2 text-sm text-slate-600">
-              Complete turnkey and machinery execution across cooperative, state, and sovereign
-              sugar plants (1,250 TCD to 10,000+ TCD capabilities).
+      {/* Sugar & Cogeneration + Republic of Ghana Commissions */}
+      <section className="py-16 bg-slate-50 border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+          {/* Sugar & Cogeneration (PDF Page 4) */}
+          <div className="space-y-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+              <div className="lg:col-span-7">
+                <span className="text-xs font-bold uppercase tracking-widest text-teal-600">
+                  Sugar &amp; Cogeneration
+                </span>
+                <h2 className="font-heading text-2xl sm:text-3xl font-bold text-navy-900 mt-1">
+                  Cane In. Sugar, Power and Fuel Out.
+                </h2>
+                <p className="mt-2.5 text-sm text-slate-600 leading-relaxed max-w-2xl">
+                  A sugar plant is not one product. Bagasse fires the boilers and powers the mill.
+                  Molasses becomes ethanol. Filter cake returns to the field—with 1,250 to 10,000
+                  TCD greenfield and brownfield capabilities across 22 co-operative, state, and
+                  sovereign complexes.
+                </p>
+              </div>
+              <div className="lg:col-span-5 grid grid-cols-3 gap-3">
+                <div className="bg-white border border-slate-200 p-3.5 rounded-sm">
+                  <span className="block text-[10px] font-bold uppercase tracking-wider text-teal-700">
+                    Capacity
+                  </span>
+                  <span className="text-sm font-heading font-bold text-navy-900 tabular-nums">
+                    1,250–10,000 TCD
+                  </span>
+                </div>
+                <div className="bg-white border border-slate-200 p-3.5 rounded-sm">
+                  <span className="block text-[10px] font-bold uppercase tracking-wider text-teal-700">
+                    Scope
+                  </span>
+                  <span className="text-sm font-heading font-bold text-navy-900">
+                    Green &amp; Brownfield
+                  </span>
+                </div>
+                <div className="bg-white border border-slate-200 p-3.5 rounded-sm">
+                  <span className="block text-[10px] font-bold uppercase tracking-wider text-teal-700">
+                    Integrated
+                  </span>
+                  <span className="text-sm font-heading font-bold text-navy-900">
+                    Bagasse Cogen
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {SUGAR_EQUIPMENT_GALLERY.map((item) => (
+                <div
+                  key={item.title}
+                  className="bg-white border border-slate-200 rounded-sm overflow-hidden group"
+                >
+                  <div className="aspect-[4/3] overflow-hidden bg-slate-100">
+                    <img
+                      src={item.imageUrl}
+                      alt={item.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                    />
+                  </div>
+                  <div className="p-4">
+                    <h3 className="font-heading text-sm font-bold text-navy-900">{item.title}</h3>
+                    <p className="text-xs text-slate-600 mt-1">{item.caption}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Republic of Ghana: Built to Serve a Nation (PDF Page 6) */}
+          <div className="pt-10 border-t border-slate-200 space-y-6">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-widest text-teal-600">
+                  Republic of Ghana
+                </span>
+                <h2 className="font-heading text-2xl sm:text-3xl font-bold text-navy-900 mt-1">
+                  Built to Serve a Nation
+                </h2>
+              </div>
+              <p className="text-sm text-slate-600 max-w-md leading-relaxed">
+                Three commissions for the Government of Ghana: a turnkey Sugar complex, its
+                mechanised Cane nursery, and a Diplomatic institute in Accra.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {GHANA_COMMISSIONS.map((card) => (
+                <Link
+                  key={card.title}
+                  to={card.to}
+                  className="group relative aspect-[4/3] bg-navy-950 rounded-sm overflow-hidden border border-slate-200"
+                >
+                  <img
+                    src={card.imageUrl}
+                    alt={card.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-5 text-white">
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="font-heading text-lg font-bold text-white">{card.title}</h3>
+                      <ArrowUpRight className="h-4 w-4 text-teal-400 shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    </div>
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-teal-300 mt-1 leading-relaxed">
+                      {card.meta}
+                    </p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Turnkey Solutions (PDF Page 10) */}
+      <section className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-widest text-teal-600">
+                End-to-End Delivery
+              </span>
+              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-navy-900 mt-1">
+                Turnkey Solutions
+              </h2>
+            </div>
+            <p className="text-sm text-slate-600 max-w-md leading-relaxed">
+              Six stages, one contract, one party answerable for the result. No handoffs between
+              vendors, and no gaps to fall through.
             </p>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-sm overflow-x-auto">
-            <table className="w-full text-left border-collapse text-sm">
-              <thead>
-                <tr className="bg-navy-900 text-white text-xs uppercase tracking-wider">
-                  <th className="py-3.5 px-4 font-semibold w-16">Sr.</th>
-                  <th className="py-3.5 px-4 font-semibold">Sugar Plant / Authority</th>
-                  <th className="py-3.5 px-4 font-semibold">State / Country</th>
-                  <th className="py-3.5 px-4 font-semibold text-right">Capacity</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200">
-                {sugarPlants.map((row) => (
-                  <tr key={row.srNo} className="hover:bg-slate-50">
-                    <td className="py-3 px-4 text-slate-500 tabular-nums">{row.srNo}.</td>
-                    <td className="py-3 px-4 font-medium text-navy-900">{row.plantName}</td>
-                    <td className="py-3 px-4 text-slate-600">{row.location}</td>
-                    <td className="py-3 px-4 text-right font-semibold text-teal-700 tabular-nums">
-                      {row.capacity}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="aspect-[21/9] w-full bg-slate-100 border border-slate-200 rounded-sm overflow-hidden">
+            <img
+              src="/images/infrastructure/turnkey-komenda-panorama.jpg"
+              alt="Turnkey Sugar Complex Execution — Komenda, Ghana"
+              loading="lazy"
+              className="w-full h-full object-cover"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-6 pt-2">
+            {TURNKEY_STAGES.map((item) => (
+              <div key={item.title} className="border-t-2 border-teal-600 pt-3.5 space-y-1.5">
+                <span className="text-[11px] font-bold uppercase tracking-widest text-teal-600 tabular-nums">
+                  Stage {item.stage}
+                </span>
+                <h3 className="font-heading text-base font-bold text-navy-900">{item.title}</h3>
+                <p className="text-xs text-slate-600 leading-relaxed">{item.detail}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
