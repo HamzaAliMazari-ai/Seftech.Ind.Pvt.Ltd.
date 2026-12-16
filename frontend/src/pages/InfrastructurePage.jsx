@@ -9,9 +9,9 @@ const DEFAULT_INFRA = {
   eyebrow: 'Heavy Engineering & Fabrication',
   headline: 'We Do Not Buy Our Heavy Plant. We Make It.',
   descriptionPrimary:
-    'Critical machinery and heavy equipment for our turnkey plants are engineered, fabricated, and quality-tested in-house under SEFTECH—not brokered from a third party’s order book.',
+    'Critical machinery and heavy equipment for our turnkey plants are engineered, fabricated, and quality-tested.',
   descriptionSecondary:
-    'One team owns the drawing, the weld, shop inspection, and site commissioning. That is how delivery schedules hold, quality stays uncompromised, and critical spares remain supported decades after handover.',
+    'One group owns the drawing, the weld, shop inspection, and site commissioning. That is how project schedules hold, quality stays uncompromised, and critical spares remain supported decades after handover.',
   executionHighlight:
     'One Contractor, Concept to Commissioning — Feasibility, Detail Engineering, Heavy Equipment Fabrication, Site Erection, Testing, Commissioning & Aftercare Spares.',
   stats: [
@@ -81,12 +81,12 @@ export default function InfrastructurePage() {
   useEffect(() => {
     apiRequest('/api/public/pages/infrastructure')
       .then((res) => setPage(res.page))
-      .catch(() => {});
+      .catch(() => { });
     apiRequest('/api/public/sugar-plants')
       .then((res) => {
         if (res.records?.length) setSugarPlants(res.records);
       })
-      .catch(() => {});
+      .catch(() => { });
   }, []);
 
   const info = { ...DEFAULT_INFRA, ...(page?.sections || {}) };

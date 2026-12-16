@@ -296,9 +296,9 @@ export default function HomePage() {
               We Do Not Buy Our Heavy Plant. We Make It.
             </h2>
             <p className="text-slate-200 leading-relaxed">
-              Critical equipment for our turnkey plants is engineered and fabricated directly under
-              SEFTECH&apos;s own engineering supervision—not brokered from a third-party order book.
-              One team owns the drawing, the weld, shop inspection, and site commissioning.
+              Critical machinery and heavy equipment for our turnkey plants are engineered,
+              fabricated, and quality-tested. One Group owns the drawing, the weld, shop
+              inspection, and site commissioning.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 text-sm text-slate-200">
               {[
