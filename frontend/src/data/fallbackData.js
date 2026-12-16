@@ -20,7 +20,7 @@ export const BROCHURE_METRICS = [
   { value: '49+', label: 'Years of Experience', detail: 'Incorporated in 1975 (50 years of EPC delivery)' },
   { value: '5+', label: 'Countries Export', detail: 'India, Ghana, Djibouti, Guinea-Bissau, Seychelles & Ethiopia' },
   { value: '50+', label: 'Project Completions', detail: 'Turnkey sovereign, public-sector & industrial plants' },
-  { value: '60+', label: 'Skilled Technicians & Workforce', detail: 'Plus 500+ at partner manufacturing facility' },
+  { value: '60+', label: 'Skilled Technicians & Workforce', detail: 'Engineers, designers & site execution specialists' },
 ];
 
 export const CLIENT_ROSTER = [

@@ -61,7 +61,7 @@ export default function AboutPage() {
   const roles = sections.roles || [
     'EPC Contractor',
     'Project Developer',
-    'Manufacturer (Partner Unit)',
+    'Equipment Manufacturer',
     'Operation & Maintenance',
     'Technical Consultant',
     'Service Provider',
@@ -109,7 +109,7 @@ export default function AboutPage() {
             </h2>
             <p className="text-slate-600 leading-relaxed">
               {sections.overview ||
-                'For 50 years, SEFTECH India Private Limited has delivered benchmark-setting engineering, procurement, and construction solutions across India and global markets. Headquartered in Mumbai with a Corporate Office in New Delhi, we pair ISO 9001:2015 quality systems with integrated project management, safety protocols, and EXIM Bank / G2G execution.'}
+                'For 50 years, SEFTECH India Private Limited has delivered benchmark-setting engineering, procurement, and construction solutions across India and global markets. Headquartered in Mumbai, we pair ISO 9001:2015 quality systems with integrated project management, safety protocols, and EXIM Bank / G2G execution.'}
             </p>
             <p className="text-slate-600 leading-relaxed">
               Certified under <strong>ISO 9001:2015</strong> (Certificate No. E8-1621, valid May 10,

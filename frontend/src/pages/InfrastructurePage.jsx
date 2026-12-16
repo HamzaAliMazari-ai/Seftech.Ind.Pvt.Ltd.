@@ -1,18 +1,25 @@
 import { useEffect, useState } from 'react';
-import { Award, CheckCircle2, Factory, MapPin, ShieldCheck, Wrench } from 'lucide-react';
+import { Award, CheckCircle2, Factory, ShieldCheck, Wrench } from 'lucide-react';
 import { apiRequest } from '../api/client';
 import { FALLBACK_SUGAR_PLANTS } from '../data/fallbackData';
 import PageHeader from '../components/PageHeader';
 import SEOHead from '../components/SEOHead';
 
 const DEFAULT_INFRA = {
-  facilityName: 'ATV Projects India Limited',
-  facilityLocation:
-    'Main National Highway (NH-2) connecting Delhi – Agra – Bombay, Mathura, UP (160 km from Delhi, adjacent to railway siding)',
-  area: 'Approx. 200,000 sq. meters',
-  workforce: '500+ Workforce (Partner Unit) | 60+ SEFTECH Core Specialists',
-  primaryCollaborator: 'Setup in collaboration with IHI of Japan',
-  otherCollaborators: ['SEMT Pielstick, France', 'M Dedini, Brazil'],
+  eyebrow: 'Heavy Engineering & Fabrication',
+  headline: 'We Do Not Buy Our Heavy Plant. We Make It.',
+  descriptionPrimary:
+    'Critical machinery and heavy equipment for our turnkey plants are engineered, fabricated, and quality-tested in-house under SEFTECH—not brokered from a third party’s order book.',
+  descriptionSecondary:
+    'One team owns the drawing, the weld, shop inspection, and site commissioning. That is how delivery schedules hold, quality stays uncompromised, and critical spares remain supported decades after handover.',
+  executionHighlight:
+    'One Contractor, Concept to Commissioning — Feasibility, Detail Engineering, Heavy Equipment Fabrication, Site Erection, Testing, Commissioning & Aftercare Spares.',
+  stats: [
+    { value: '1978', label: 'Fabricating Since' },
+    { value: '100 MT', label: 'Single-Piece Handled' },
+    { value: 'ASME U', label: "National Board 'R' Standards" },
+    { value: 'ISO 9001', label: 'Certified QMS (2025–2028)' },
+  ],
   approvals: [
     'Toyo Engineers',
     'F.L. Schmidt',
@@ -34,7 +41,7 @@ const DEFAULT_INFRA = {
     'Submerged Arc Welding (SAW) Machines with Rotators',
     'Horizontal Boring Machine',
     'Dedicated Heat Treatment Shop',
-    'Industrial Painting Shop',
+    'Industrial Painting & Surface Coating Shop',
   ],
   productRange: [
     'Boilers, Pressure Vessels, LPG Bullets & Horton Spheres',
@@ -60,8 +67,9 @@ const DEFAULT_INFRA = {
         'Dated June 1, 2024 — Highest Turnover in South Zone for FY 2023-24 (IOCL Lube Oil Project, Chennai)',
     },
     {
-      standard: 'OHSAS 18001:2007 & ISO 14001:2004 (Partner Facility)',
-      scope: 'Occupational Health, Safety & Environmental Management at ATV Projects India Ltd.',
+      standard: "ASME 'U' & National Board 'R' / HSE Standards",
+      scope:
+        'Code-compliant pressure vessel fabrication alongside occupational health, safety & environmental management protocols.',
     },
   ],
 };
@@ -86,61 +94,59 @@ export default function InfrastructurePage() {
   return (
     <>
       <SEOHead
-        title="Infrastructure, Certifications & Capabilities"
-        description="SEFTECH ISO 9001:2015 certification, Bridge & Roof appreciation, heavy fabrication facility, workshop machinery, and sugar plant track record."
+        title="Infrastructure, Heavy Engineering & Capabilities"
+        description="We do not buy our Heavy Plant. We make it. Explore SEFTECH in-house heavy fabrication capabilities, workshop machinery, ASME U / ISO 9001:2015 quality, and sugar plant track record."
       />
       <PageHeader
-        title={page?.heroTitle || 'Manufacturing, Quality & Technical Infrastructure'}
+        title={page?.heroTitle || 'Heavy Engineering, Fabrication & Quality Infrastructure'}
         subtitle={
           page?.heroSubtitle ||
-          'Backed by ISO 9001:2015 certification, a 60+ skilled engineering workforce, and a 200,000 sq. m. heavy fabrication facility on NH-2 (Mathura).'
+          'We do not buy our Heavy Plant. We make it—backed by ISO 9001:2015 certification, a 60+ engineering workforce, and in-house heavy fabrication since 1978.'
         }
         breadcrumbs={[{ label: 'Infrastructure & Capabilities' }]}
         backgroundImage="/images/projects/komenda-evaporators.jpg"
       />
 
-      {/* Facility Overview */}
+      {/* Heavy Engineering Overview */}
       <section className="py-16 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-7 space-y-5">
             <span className="text-xs font-bold uppercase tracking-widest text-teal-600">
-              Partner Manufacturing Unit
+              {info.eyebrow}
             </span>
             <h2 className="font-heading text-2xl sm:text-3xl font-bold text-navy-900">
-              {info.facilityName}
+              {info.headline}
             </h2>
-            <p className="text-slate-600 leading-relaxed">
-              SEFTECH’s EPC project delivery is backed by heavy machinery and allied material
-              fabrication capabilities through {info.facilityName}. Strategically positioned on
-              National Highway 2 with an adjacent railway siding, the complex supports heavy
-              over-dimensional cargo (ODC) dispatch across India and export ports.
-            </p>
+            <p className="text-slate-600 leading-relaxed">{info.descriptionPrimary}</p>
+            <p className="text-slate-600 leading-relaxed">{info.descriptionSecondary}</p>
             <div className="flex items-start gap-2.5 p-4 bg-slate-50 border border-slate-200 rounded-sm text-sm text-slate-700">
-              <MapPin className="h-4 w-4 text-teal-600 shrink-0 mt-1" />
-              <span>{info.facilityLocation}</span>
+              <ShieldCheck className="h-4 w-4 text-teal-600 shrink-0 mt-1" />
+              <span>{info.executionHighlight}</span>
             </div>
           </div>
 
-          <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="border border-slate-200 p-5 rounded-sm bg-navy-900 text-white">
-              <p className="text-2xl font-heading font-bold text-teal-400 tabular-nums">
-                {info.area}
-              </p>
-              <p className="text-xs text-slate-300 mt-1">Total Plant Area</p>
-            </div>
-            <div className="border border-slate-200 p-5 rounded-sm bg-navy-900 text-white">
-              <p className="text-2xl font-heading font-bold text-teal-400 tabular-nums">
-                500+ / 60+
-              </p>
-              <p className="text-xs text-slate-300 mt-1">Partner Shop Floor / SEFTECH Specialists</p>
-            </div>
-            <div className="sm:col-span-2 border border-slate-200 p-5 rounded-sm bg-slate-50">
+          <div className="lg:col-span-5 grid grid-cols-2 gap-4">
+            {(info.stats || DEFAULT_INFRA.stats).map((stat) => (
+              <div
+                key={stat.label}
+                className="border border-slate-200 p-5 rounded-sm bg-navy-900 text-white"
+              >
+                <p className="text-2xl font-heading font-bold text-teal-400 tabular-nums">
+                  {stat.value}
+                </p>
+                <p className="text-xs text-slate-300 mt-1">{stat.label}</p>
+              </div>
+            ))}
+            <div className="col-span-2 border border-slate-200 p-5 rounded-sm bg-slate-50">
               <p className="text-xs font-bold uppercase tracking-wider text-teal-700 mb-1">
-                Technical Collaborations
+                Accountable Turnkey Execution
               </p>
-              <p className="text-sm font-semibold text-navy-900">{info.primaryCollaborator}</p>
+              <p className="text-sm font-semibold text-navy-900">
+                Design, Heavy Fabrication, Construction &amp; Aftercare Under One Roof
+              </p>
               <p className="text-xs text-slate-600 mt-1">
-                Other Collaborators: {(info.otherCollaborators || []).join(' • ')}
+                60+ core engineers &amp; technical specialists supporting pan-India and international
+                EXIM Bank / G2G projects.
               </p>
             </div>
           </div>

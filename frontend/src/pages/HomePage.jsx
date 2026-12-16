@@ -35,8 +35,8 @@ const WHY_SEFTECH = [
     body: 'Honored by Bridge & Roof Co. (India) Ltd. (01.06.2024) for achieving highest South Zone turnover in FY 2023–24 on the IOCL Lube Oil Project, Chennai.',
   },
   {
-    title: 'Heavy Fabrication & Global Consortiums',
-    body: 'Backed by ATV Projects India Ltd. (200,000 m² NH-2 facility) and global consortiums under EXIM Bank & Government-to-Government (G2G) protocols.',
+    title: 'In-House Heavy Engineering & G2G Delivery',
+    body: 'We do not buy our heavy plant—we engineer and fabricate critical equipment ourselves, delivering sovereign EXIM Bank and Government-to-Government (G2G) mandates.',
   },
 ];
 
@@ -290,15 +290,15 @@ export default function HomePage() {
           <div className="lg:col-span-7 space-y-5">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-teal-400">
               <Layers className="h-4 w-4" />
-              <span>Manufacturing &amp; Heavy Engineering Support</span>
+              <span>Heavy Engineering &amp; Fabrication Arm</span>
             </span>
             <h2 className="font-heading text-2xl sm:text-3xl font-bold text-white">
-              Partner Fabrication Facility: ATV Projects India Limited
+              We Do Not Buy Our Heavy Plant. We Make It.
             </h2>
             <p className="text-slate-200 leading-relaxed">
-              Backed by a 200,000 sq. meter heavy fabrication and factory complex on NH-2
-              (Delhi–Agra–Bombay Highway, 160 km from Delhi, adjacent to railway siding), setup in
-              collaboration with IHI of Japan and staffed by a 500+ workforce.
+              Critical equipment for our turnkey plants is engineered and fabricated directly under
+              SEFTECH&apos;s own engineering supervision—not brokered from a third-party order book.
+              One team owns the drawing, the weld, shop inspection, and site commissioning.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 text-sm text-slate-200">
               {[
@@ -318,7 +318,7 @@ export default function HomePage() {
                 to="/infrastructure"
                 className="inline-flex items-center gap-2 px-5 py-3 bg-teal-600 hover:bg-teal-500 text-white text-sm font-semibold rounded-sm transition-colors"
               >
-                <span>Explore Infrastructure &amp; Certifications</span>
+                <span>Explore Infrastructure &amp; Capabilities</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
@@ -328,21 +328,21 @@ export default function HomePage() {
             <div className="grid grid-cols-2 gap-4">
               <div className="bg-navy-800/80 border border-navy-700 p-5 rounded-sm">
                 <p className="text-2xl sm:text-3xl font-heading font-bold text-teal-400 tabular-nums">
-                  200,000 m²
+                  1978
                 </p>
-                <p className="text-xs text-slate-300 mt-1">Heavy Fabrication Plant Area</p>
+                <p className="text-xs text-slate-300 mt-1">Heavy Fabrication Since</p>
               </div>
               <div className="bg-navy-800/80 border border-navy-700 p-5 rounded-sm">
                 <p className="text-2xl sm:text-3xl font-heading font-bold text-teal-400 tabular-nums">
-                  500+
+                  100 MT
                 </p>
-                <p className="text-xs text-slate-300 mt-1">Partner Manufacturing Workforce</p>
+                <p className="text-xs text-slate-300 mt-1">Single-Piece Handling Capacity</p>
               </div>
               <div className="bg-navy-800/80 border border-navy-700 p-5 rounded-sm">
                 <p className="text-2xl sm:text-3xl font-heading font-bold text-teal-400 tabular-nums">
-                  21+
+                  ASME U
                 </p>
-                <p className="text-xs text-slate-300 mt-1">Group Sugar Plants Delivered</p>
+                <p className="text-xs text-slate-300 mt-1">National Board &apos;R&apos; Standards</p>
               </div>
               <div className="bg-navy-800/80 border border-navy-700 p-5 rounded-sm">
                 <p className="text-2xl sm:text-3xl font-heading font-bold text-teal-400 tabular-nums">

@@ -730,10 +730,10 @@ const PAGES = [
     heroImage: '/images/projects/komenda-access-road.jpg',
     metaTitle: 'About Us | SEFTECH India Pvt. Ltd.',
     metaDescription:
-      'Learn about SEFTECH India Pvt. Ltd. (Est. 1975), ISO 9001:2015 certification, Mumbai & New Delhi offices, and global EPC footprint.',
+      'Learn about SEFTECH India Pvt. Ltd. (Est. 1975), ISO 9001:2015 certification, Mumbai Registered Office, and global EPC footprint.',
     sections: {
       overview:
-        'For 50 years, SEFTECH India Private Limited has delivered engineering, procurement, and construction solutions across India and global markets. Headquartered in Mumbai with a Corporate Office in New Delhi, we pair ISO 9001:2015 quality systems with integrated project management, safety protocols, and EXIM Bank / G2G execution.',
+        'For 50 years, SEFTECH India Private Limited has delivered engineering, procurement, and construction solutions across India and global markets. Headquartered in Mumbai, we pair ISO 9001:2015 quality systems with integrated project management, safety protocols, and EXIM Bank / G2G execution.',
       mission:
         'To emerge as a global leader in project management and infrastructure development and to achieve excellence through best practices across every sector SEFTECH operates in.',
       belief:
@@ -743,7 +743,7 @@ const PAGES = [
       roles: [
         'EPC Contractor',
         'Project Developer',
-        'Manufacturer (Partner Unit)',
+        'Equipment Manufacturer',
         'Operation & Maintenance',
         'Technical Consultant',
         'Service Provider',
@@ -801,23 +801,30 @@ const PAGES = [
   },
   {
     slug: 'infrastructure',
-    title: 'Infrastructure, Certifications & Capabilities',
-    subtitle: 'ISO 9001:2015 Certified Systems & Heavy Fabrication Facility (ATV Projects India Limited)',
-    heroTitle: 'Manufacturing, Quality & Technical Infrastructure',
+    title: 'Infrastructure, Heavy Engineering & Capabilities',
+    subtitle: 'We Do Not Buy Our Heavy Plant. We Make It.',
+    heroTitle: 'Heavy Engineering, Fabrication & Quality Infrastructure',
     heroSubtitle:
-      'Backed by ISO 9001:2015 certification, a 60+ skilled workforce, and a 200,000 sq. m. heavy fabrication facility on NH-2 (Mathura).',
+      'We do not buy our Heavy Plant. We make it—backed by ISO 9001:2015 certification, a 60+ engineering workforce, and in-house heavy fabrication since 1978.',
     heroImage: '/images/projects/komenda-evaporators.jpg',
-    metaTitle: 'Infrastructure & Capabilities | SEFTECH India Pvt. Ltd.',
+    metaTitle: 'Infrastructure, Heavy Engineering & Capabilities | SEFTECH India Pvt. Ltd.',
     metaDescription:
-      'ISO 9001:2015 certification, Bridge & Roof recognition, ATV heavy fabrication workshops, machinery capacities, and 21-plant sugar industry track record.',
+      'We do not buy our Heavy Plant. We make it. SEFTECH ISO 9001:2015 certification, Bridge & Roof recognition, heavy fabrication machinery, ASME U standards, and sugar plant track record.',
     sections: {
-      facilityName: 'ATV Projects India Limited',
-      facilityLocation:
-        'Main National Highway (NH-2) connecting Delhi – Agra – Bombay, Mathura, UP (160 km from Delhi, adjacent to railway siding)',
-      area: 'Approx. 200,000 sq. meters',
-      workforce: '500+ Workforce (Partner Unit) | 60+ SEFTECH Core Specialists',
-      primaryCollaborator: 'Setup in collaboration with IHI of Japan',
-      otherCollaborators: ['SEMT Pielstick, France', 'M Dedini, Brazil'],
+      eyebrow: 'Heavy Engineering & Fabrication',
+      headline: 'We Do Not Buy Our Heavy Plant. We Make It.',
+      descriptionPrimary:
+        'Critical machinery and heavy equipment for our turnkey plants are engineered, fabricated, and quality-tested in-house under SEFTECH—not brokered from a third party’s order book.',
+      descriptionSecondary:
+        'One team owns the drawing, the weld, shop inspection, and site commissioning. That is how delivery schedules hold, quality stays uncompromised, and critical spares remain supported decades after handover.',
+      executionHighlight:
+        'One Contractor, Concept to Commissioning — Feasibility, Detail Engineering, Heavy Equipment Fabrication, Site Erection, Testing, Commissioning & Aftercare Spares.',
+      stats: [
+        { value: '1978', label: 'Fabricating Since' },
+        { value: '100 MT', label: 'Single-Piece Handled' },
+        { value: 'ASME U', label: "National Board 'R' Standards" },
+        { value: 'ISO 9001', label: 'Certified QMS (2025–2028)' },
+      ],
       approvals: [
         'Toyo Engineers',
         'F.L. Schmidt',
@@ -839,7 +846,7 @@ const PAGES = [
         'Submerged Arc Welding (SAW) Machines with Rotators',
         'Horizontal Boring Machine',
         'Dedicated Heat Treatment Shop',
-        'Industrial Painting Shop',
+        'Industrial Painting & Surface Coating Shop',
       ],
       productRange: [
         'Boilers, Pressure Vessels, LPG Bullets & Horton Spheres',
@@ -865,8 +872,9 @@ const PAGES = [
             'Dated June 1, 2024 — Highest Turnover in South Zone for FY 2023-24 (IOCL Lube Oil Project, Chennai)',
         },
         {
-          standard: 'OHSAS 18001:2007 & ISO 14001:2004 (Partner Facility)',
-          scope: 'Occupational Health, Safety & Environmental Management at ATV Projects India Ltd.',
+          standard: "ASME 'U' & National Board 'R' / HSE Standards",
+          scope:
+            'Code-compliant pressure vessel fabrication alongside occupational health, safety & environmental management protocols.',
         },
       ],
     },
