@@ -105,10 +105,6 @@ const DEFAULT_INFRA = {
     'Directorate of Boilers',
     'Controller of Explosives',
     'Ministry of Railways (RDSO)',
-    'Bureau Veritas',
-    'Bax Counsel',
-    'Engineers India Ltd. (EIL)',
-    'BARC',
   ],
   workshopMachinery: [
     '1000-Ton Hydraulic Press',
