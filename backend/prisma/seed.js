@@ -802,17 +802,17 @@ const PAGES = [
   {
     slug: 'infrastructure',
     title: 'Infrastructure, Heavy Engineering & Capabilities',
-    subtitle: 'We Do Not Buy Our Heavy Plant. We Make It.',
+    subtitle: 'We do not buy our heavy plant. We make it.',
     heroTitle: 'Heavy Engineering, Fabrication & Quality Infrastructure',
     heroSubtitle:
-      'We do not buy our Heavy Plant. We make it—backed by ISO 9001:2015 certification, a 60+ engineering workforce, and in-house heavy fabrication since 1978.',
+      'We do not buy our heavy plant. We make it—backed by ISO 9001:2015 certification, a 60+ engineering workforce, and in-house heavy fabrication since 1978.',
     heroImage: '/images/projects/komenda-evaporators.jpg',
     metaTitle: 'Infrastructure, Heavy Engineering & Capabilities | SEFTECH India Pvt. Ltd.',
     metaDescription:
-      'We do not buy our Heavy Plant. We make it. SEFTECH ISO 9001:2015 certification, Bridge & Roof recognition, heavy fabrication machinery, ASME U standards, and sugar plant track record.',
+      'We do not buy our heavy plant. We make it. SEFTECH ISO 9001:2015 certification, Bridge & Roof recognition, heavy fabrication machinery, ASME U standards, and sugar plant track record.',
     sections: {
       eyebrow: 'Heavy Engineering & Fabrication',
-      headline: 'We Do Not Buy Our Heavy Plant. We Make It.',
+      headline: 'We do not buy our heavy plant. We make it.',
       descriptionPrimary:
         'Critical machinery and heavy equipment for our turnkey plants are engineered, fabricated, and quality-tested.',
       descriptionSecondary:

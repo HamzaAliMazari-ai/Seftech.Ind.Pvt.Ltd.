@@ -79,7 +79,7 @@ const TURNKEY_STAGES = [
 
 const DEFAULT_INFRA = {
   eyebrow: 'Heavy Engineering & Fabrication',
-  headline: 'We Do Not Buy Our Heavy Plant. We Make It.',
+  headline: 'We do not buy our heavy plant. We make it.',
   descriptionPrimary:
     'Critical machinery and plant equipment for our turnkey plants are engineered, fabricated, and quality-tested.',
   descriptionSecondary:
@@ -161,13 +161,13 @@ export default function InfrastructurePage() {
     <>
       <SEOHead
         title="Infrastructure, Heavy Engineering & Capabilities"
-        description="We do not buy our Heavy Plant. We make it. Explore SEFTECH in-house heavy fabrication capabilities, workshop machinery, ASME U / ISO 9001:2015 quality, and sugar plant track record."
+        description="We do not buy our heavy plant. We make it. Explore SEFTECH in-house heavy fabrication capabilities, workshop machinery, ASME U / ISO 9001:2015 quality, and sugar plant track record."
       />
       <PageHeader
         title={page?.heroTitle || 'Heavy Engineering, Fabrication & Quality Infrastructure'}
         subtitle={
           page?.heroSubtitle ||
-          'We do not buy our Heavy Plant. We make it—backed by ISO 9001:2015 certification, a 60+ engineering workforce, and in-house heavy fabrication since 1978.'
+          'We do not buy our heavy plant. We make it—backed by ISO 9001:2015 certification, a 60+ engineering workforce, and in-house heavy fabrication since 1978.'
         }
         breadcrumbs={[{ label: 'Infrastructure & Capabilities' }]}
         backgroundImage="/images/projects/komenda-evaporators.jpg"

@@ -293,7 +293,7 @@ export default function HomePage() {
               <span>Heavy Engineering &amp; Fabrication Arm</span>
             </span>
             <h2 className="font-heading text-2xl sm:text-3xl font-bold text-white">
-              We Do Not Buy Our Heavy Plant. We Make It.
+              We do not buy our heavy plant. We make it.
             </h2>
             <p className="text-slate-200 leading-relaxed">
               Critical machinery and heavy equipment for our turnkey plants are engineered,
