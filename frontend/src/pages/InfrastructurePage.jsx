@@ -81,11 +81,11 @@ const DEFAULT_INFRA = {
   eyebrow: 'Heavy Engineering & Fabrication',
   headline: 'We Do Not Buy Our Heavy Plant. We Make It.',
   descriptionPrimary:
-    'Critical machinery and heavy equipment for our turnkey plants are engineered, fabricated, and quality-tested.',
+    'Critical machinery and plant equipment for our turnkey plants are engineered, fabricated, and quality-tested.',
   descriptionSecondary:
     'One group owns the drawing, the weld, shop inspection, and site commissioning. That is how project schedules hold, quality stays uncompromised, and critical spares remain supported decades after handover.',
   executionHighlight:
-    'One Contractor, Concept to Commissioning — Feasibility, Detail Engineering, Heavy Equipment Fabrication, Site Erection, Testing, Commissioning & Aftercare Spares.',
+    'One Contractor, Concept to Commissioning — Feasibility, Detail Engineering, Plant Equipment Fabrication, Site Erection, Testing, Commissioning & Aftercare Spares.',
   stats: [
     { value: '1978', label: 'Fabricating Since' },
     { value: '100 MT', label: 'Single-Piece Handled' },
